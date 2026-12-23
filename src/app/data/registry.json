@@ -9072,12 +9072,13 @@
     }
   },
   "Vines": {
-    "image": "https://minecraft.wiki/images/Vines_JE2_BE2.png",
+    "image": "https://minecraft.wiki/images/Vines_%28N%29_JE2_BE2.png",
     "pageUrl": "https://minecraft.wiki/w/Vines",
     "translations": {
-      "es": "Enredaderas",
-      "pt": "Trepadeiras"
-    }
+      "pt": "Trepadeiras",
+      "es": "Enredaderas"
+    },
+    "_manual": true
   },
   "Tripwire Hook": {
     "image": "https://minecraft.wiki/images/Tripwire_Hook_(S)_JE6.png",
@@ -9811,12 +9812,13 @@
     }
   },
   "Enderman": {
-    "image": "https://minecraft.wiki/images/Enderman_JE3.png",
+    "image": "https://minecraft.wiki/images/Enderman_JE3_BE1.png",
     "pageUrl": "https://minecraft.wiki/w/Enderman",
     "translations": {
-      "es": "Enderman",
-      "pt": "Enderman"
-    }
+      "pt": "Enderman",
+      "es": "Enderman"
+    },
+    "_manual": true
   },
   "Cave Spider": {
     "image": "https://minecraft.wiki/images/Cave_Spider_JE3_BE3.png",
@@ -10599,11 +10601,12 @@
     }
   },
   "Butcher": {
-    "image": "https://minecraft.wiki/images/Plains_Butcher.png",
+    "image": "https://minecraft.wiki/images/Plains_Butcher_JE1.png",
     "pageUrl": "https://minecraft.wiki/w/Butcher",
     "translations": {
       "pt": "Açougueiro"
-    }
+    },
+    "_manual": true
   },
   "Cleric": {
     "image": "https://minecraft.wiki/images/Plains_Cleric.png",
@@ -13539,7 +13542,7 @@
     }
   },
   "Nether Fortress": {
-    "image": "https://minecraft.wiki/images/Fortress_isometric_view.png",
+    "image": "https://minecraft.wiki/images/Nether_Fortress_isometric_view.png",
     "pageUrl": "https://minecraft.wiki/w/Nether_Fortress",
     "translations": {
       "pt": "Fortaleza do Nether",
@@ -13672,12 +13675,13 @@
     }
   },
   "Vines (feature)": {
-    "image": "https://minecraft.wiki/images/Vines.png",
+    "image": "https://minecraft.wiki/images/Vines_%28N%29_JE2_BE2.png",
     "pageUrl": "https://minecraft.wiki/w/Vines_(feature)",
     "translations": {
-      "es": "Enredaderas (característica)",
-      "pt": "Trepadeiras (recurso)"
-    }
+      "pt": "Trepadeiras (recurso)",
+      "es": "Enredaderas (característica)"
+    },
+    "_manual": true
   },
   "Underwater Magma": {
     "image": "https://minecraft.wiki/images/Underwater_magma.png",
