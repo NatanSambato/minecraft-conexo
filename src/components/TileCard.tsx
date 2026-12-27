@@ -1,6 +1,7 @@
+import type { TooltipHandlers } from "@/hooks/useTooltip";
 import TileImage from "./TileImage";
 
-interface Props {
+interface Props extends TooltipHandlers {
   label: string;
   image: string | null;
   isSelected?: boolean;
@@ -8,12 +9,6 @@ interface Props {
   groupHex?: string;
   disabled?: boolean;
   onClick?: () => void;
-  onMouseEnter?: () => void;
-  onMouseLeave?: () => void;
-  onMouseMove?: (e: React.MouseEvent) => void;
-  onTouchStart?: (e: React.TouchEvent) => void;
-  onTouchEnd?: (e: React.TouchEvent) => void;
-  onTouchMove?: (e: React.TouchEvent) => void;
 }
 
 export default function TileCard({
@@ -24,29 +19,20 @@ export default function TileCard({
   groupHex,
   disabled,
   onClick,
-  onMouseEnter,
-  onMouseLeave,
-  onMouseMove,
-  onTouchStart,
-  onTouchEnd,
-  onTouchMove,
+  ...tooltipHandlers
 }: Props) {
   const Tag = onClick ? "button" : "div";
 
   return (
     <Tag
       onClick={onClick}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      onMouseMove={onMouseMove}
-      onTouchStart={onTouchStart}
-      onTouchEnd={onTouchEnd}
-      onTouchMove={onTouchMove}
+      {...tooltipHandlers}
       disabled={disabled}
       className={`group
                 relative h-20 flex items-center justify-center rounded-sm text-center leading-5 font-bold uppercase
                 ${isSelected ? "bg-amber-600" : "bg-stone-600"}
                 ${disabled ? "" : "cursor-pointer"}
+                ${onClick ? "select-none [-webkit-touch-callout:none]" : ""}
             `}
     >
       <TileImage

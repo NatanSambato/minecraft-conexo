@@ -19,10 +19,15 @@ export function SolvedGroupItem({
     <div
       {...handlers}
       style={{ width: size, height: size }}
-      className="relative overflow-visible"
+      className="relative overflow-visible select-none [-webkit-touch-callout:none]"
     >
       {url ? (
-        <a href={url} target="_blank" rel="noopener noreferrer">
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          draggable={false}
+        >
           <TileImage
             image={image}
             label={label}
@@ -41,7 +46,7 @@ export function SolvedGroupItem({
         />
       )}
 
-      <Tooltip x={position.x} y={position.y} label={label} visible={visible} />
+      <Tooltip position={position} label={label} visible={visible} />
     </div>
   );
 }
