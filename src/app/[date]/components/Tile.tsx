@@ -48,8 +48,7 @@ export default function Tile({ tile, disabled }: TileProps) {
       />
 
       <Tooltip
-        x={position.x}
-        y={position.y}
+        position={position}
         label={tile.label}
         visible={visible}
       />

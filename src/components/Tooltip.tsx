@@ -1,23 +1,33 @@
+import type { TooltipPosition } from "@/hooks/useTooltip";
+
+// Gap kept between the tooltip and the edges of the screen.
+const EDGE = "8px";
+
 interface Props {
-  x: number;
-  y: number;
+  position: TooltipPosition;
   label: string;
   visible: boolean;
 }
 
-export default function Tooltip({ x, y, label, visible }: Props) {
+export default function Tooltip({ position, label, visible }: Props) {
   if (!visible) return null;
 
   const cleanLabel = label.replace(/\(.*?\)/g, "").trim();
+
+  // In translate(), percentages are relative to the tooltip's own size.
+  const { x, y, placement } = position;
+  const left = placement === "above" ? `${x}px - 50%` : `${x + 12}px`;
+  const top = placement === "above" ? `${y - 8}px - 100%` : `${y - 24}px`;
 
   return (
     <div
       style={{
         position: "fixed",
-        left: x + 12,
-        top: y - 24,
+        left: 0,
+        top: 0,
+        transform: `translate(clamp(${EDGE}, ${left}, 100vw - 100% - ${EDGE}), max(${EDGE}, ${top}))`,
       }}
-      className="z-10 pointer-events-none whitespace-nowrap"
+      className="z-10 pointer-events-none w-max max-w-[calc(100vw-16px)]"
     >
       <div
         style={{
