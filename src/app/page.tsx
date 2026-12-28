@@ -1,10 +1,11 @@
-"use client";
-
-import { getTodaysDate } from "@/lib/gameUtils";
+import { getLatestPuzzleDate } from "@/lib/puzzles";
 import Link from "next/link";
+import { connection } from "next/server";
 
-export default function page() {
-  const today = getTodaysDate();
+export default async function page() {
+  // Render per request, so a puzzle dated today shows up without a new deploy
+  await connection();
+  const latestDate = getLatestPuzzleDate();
 
   const isDev = process.env.NODE_ENV === "development";
 
@@ -36,7 +37,7 @@ export default function page() {
       <div className="flex flex-col gap-4">
         {/* Daily game button */}
         <Link
-          href={`/${today}`}
+          href={latestDate ? `/${latestDate}` : "/archive"}
           className="px-6 py-3 bg-green-600 text-white text-center rounded"
         >
           Daily Game
