@@ -30,21 +30,39 @@ export default function Calendar({ puzzles, initialDate }: CalendarProps) {
 
   const puzzleDays = puzzles.map((p) => toDate(p.date));
 
-  const today = new Date();
-  const defaultMonth = initialDate
-    ? new Date(
-        Number(initialDate.split("-")[0]),
-        Number(initialDate.split("-")[1]) - 1,
-      )
-    : new Date(today.getFullYear(), today.getMonth());
-
   const todayStr = new Date().toISOString().split("T")[0]; // "2026-04-23"
   const todayDate = toDate(todayStr);
-  const firstPuzzleDate = puzzleDays[0];
-  const lastPuzzleDate = puzzleDays.at(-1) ?? todayDate;
   const puzzleDateStrs = puzzles.map((p) => p.date);
   const availableStrs = puzzleDateStrs.filter((d) => d <= todayStr);
   const futureStrs = puzzleDateStrs.filter((d) => d > todayStr);
+
+  const showFuture = process.env.NEXT_PUBLIC_SHOW_UNRELEASED_PUZZLES === "true";
+
+  // Months the player can open, as sorted "YYYY-MM" strings
+  const puzzleMonths = [
+    ...new Set(
+      (showFuture ? puzzleDateStrs : availableStrs).map((d) => d.slice(0, 7)),
+    ),
+  ];
+  const latestMonth =
+    availableStrs.at(-1)?.slice(0, 7) ?? puzzleMonths[0] ?? todayStr.slice(0, 7);
+
+  const [month, setMonth] = useState(() => {
+    const requested = initialDate?.slice(0, 7);
+    return requested && puzzleMonths.includes(requested)
+      ? requested
+      : latestMonth;
+  });
+
+  // The arrows move one month at a time, so skip over months without puzzles
+  const handleMonthChange = (date: Date) => {
+    const target = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    const next =
+      target > month
+        ? puzzleMonths.find((m) => m >= target)
+        : puzzleMonths.findLast((m) => m <= target);
+    if (next) setMonth(next);
+  };
 
   const isStale = (p: Puzzle) => {
     const saved = progress[buildKey(p.id)];
@@ -69,15 +87,14 @@ export default function Calendar({ puzzles, initialDate }: CalendarProps) {
     }
   };
 
-  const showFuture = process.env.NEXT_PUBLIC_SHOW_UNRELEASED_PUZZLES === "true";
-
   return (
     <DayPicker
       mode="single"
       showOutsideDays={false}
-      defaultMonth={defaultMonth}
-      startMonth={firstPuzzleDate}
-      endMonth={showFuture ? lastPuzzleDate : todayDate}
+      month={toDate(`${month}-01`)}
+      onMonthChange={handleMonthChange}
+      startMonth={toDate(`${puzzleMonths[0] ?? month}-01`)}
+      endMonth={toDate(`${puzzleMonths.at(-1) ?? month}-01`)}
       modifiers={{
         available: availableStrs.map(toDate),
         future: futureStrs.map(toDate),
