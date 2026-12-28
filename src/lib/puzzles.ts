@@ -1,6 +1,7 @@
 import path from "path";
 import fs from "fs";
 import { Puzzle } from "@/types";
+import { getTodaysDate } from "@/lib/gameUtils";
 
 export const PUZZLES_DIR = path.join(
   process.cwd(),
@@ -10,10 +11,14 @@ export const PUZZLES_DIR = path.join(
   "puzzles",
 );
 
-export function getAllPuzzles(): Puzzle[] {
-  const files = fs
+function getPuzzleFiles(): string[] {
+  return fs
     .readdirSync(PUZZLES_DIR)
     .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f));
+}
+
+export function getAllPuzzles(): Puzzle[] {
+  const files = getPuzzleFiles();
 
   const puzzles = files.map((f) => {
     const content = JSON.parse(
@@ -36,6 +41,16 @@ export function getPuzzleByDate(date: string): Puzzle | null {
   const filePath = path.join(PUZZLES_DIR, `${date}.json`);
   if (!fs.existsSync(filePath)) return null;
   return JSON.parse(fs.readFileSync(filePath, "utf-8"));
+}
+
+/** Date of the most recent released puzzle, which may be older than today. */
+export function getLatestPuzzleDate(): string | null {
+  const today = getTodaysDate();
+  const released = getPuzzleFiles()
+    .map((f) => path.basename(f, ".json"))
+    .filter((date) => date <= today)
+    .sort();
+  return released.at(-1) ?? null;
 }
 
 export function getPuzzlePath(date: string): string {
