@@ -197,6 +197,8 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  draggable={false}
+                  className="[-webkit-touch-callout:none]"
                 >
                   <TileCard label={label} image={image} />
                 </a>
