@@ -58,7 +58,7 @@ Stuck? Use a hint:
 - 📅 **Daily puzzle** — new handmade puzzle every day
 - 🖼️ **Image-based tiles** — every item is rendered with its actual in-game image, sourced from a registry built by crawling the Minecraft Wiki API
 - 💡 **Progressive hint system** — reveals related tiles one at a time
-- 🏷️ **Item tooltips** — hovering an item (or pressing and holding it on a touch screen) shows a Minecraft-styled tooltip with its name
+- 🏷️ **Item tooltips** — hovering/holding an item shows a Minecraft-styled tooltip with its name
 - 🗂 **Archive** — play all previous puzzles
 - 💾 **Progress saved locally** — resume where you left off, even after closing the browser
 - 📊 **Stats tracking** — attempts and hints used per puzzle
