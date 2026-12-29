@@ -31,7 +31,7 @@ export default function Board({ puzzle }: { puzzle: Puzzle }) {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="flex flex-col gap-2 w-full max-w-xl">
+      <div className="flex flex-col gap-2 w-full max-w-148 px-2">
         <Header returnLink={`/archive?date=${puzzle.date}`} />
 
         <BoardHeader dateTitle={puzzle.date} />
