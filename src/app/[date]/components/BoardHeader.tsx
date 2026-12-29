@@ -10,7 +10,7 @@ export default function BoardHeader({ dateTitle }: { dateTitle: string }) {
   const activateHint = useGameStore((state) => state.activateHint);
 
   return (
-    <div className="flex items-center justify-between mb-2 ml-1.5 w-full text-md">
+    <div className="flex items-center justify-between mb-2 pl-1.5 w-full text-md">
       <div className="flex items-center gap-6">
         <span className="font-bold">{dateTitle}</span>
 
