@@ -6,8 +6,10 @@ Minecraft Conexo: a daily puzzle game where players find 4 groups of 4 Minecraft
 Router), React 19, TypeScript, Tailwind 4, Zustand. Deployed on Vercel, with no database: puzzles and the item
 registry are JSON files in the repo, and player progress lives in localStorage.
 
-- `README.md`: features, puzzle design (tells, decoys, difficulty) and the admin pages. Update it in the same
-  PR when a feature it describes changes.
+- `README.md`: features, puzzle design (tells, decoys, difficulty) and the admin pages. Don't edit it unless
+  asked. If a change adds an actual new feature (e.g. pt/es support), or makes a line in it wrong or incomplete
+  for players, suggest the new wording in your reply, as the smallest edit that matches the length and style of
+  the lines around it. Skip internal changes and small behavior tweaks.
 - `src/app/data/puzzles/YYYY-MM-DD.json`: one puzzle per file.
 - `src/app/data/registry.json`: image, wiki link and pt/es names for about 4,100 items. It is large; search it,
   don't read it whole.
