@@ -23,7 +23,7 @@ export default async function page() {
   }
 
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen gap-8">
+    <main className="flex flex-col items-center justify-center min-h-[calc(100svh-2rem)] gap-8">
       {/* Title */}
       <h1 className="font-black text-2xl uppercase tracking-wide">
         MINECRAFT CONEXO
