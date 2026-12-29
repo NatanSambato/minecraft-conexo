@@ -4,6 +4,9 @@ import type { Group } from "@/types";
 import { SolvedGroupItem } from "./SolvedGroupItem";
 import { memo } from "react";
 
+// Longest correlation that fits on one line on a 320px wide phone
+const MAX_ONE_LINE_LENGTH = 35;
+
 export default memo(function SolvedGroup({
   group,
   compact,
@@ -13,6 +16,7 @@ export default memo(function SolvedGroup({
 }) {
   const bgColor = getGroupColor(group.color);
   const images = group.items.map((item) => getImage(item));
+  const isLong = !compact && group.correlation.length > MAX_ONE_LINE_LENGTH;
 
   return (
     <div
@@ -21,13 +25,16 @@ export default memo(function SolvedGroup({
       `}
     >
       <span
-        className={`font-bold leading-tight truncate w-full block text-center ${compact ? "text-xs" : "text-base"}`}
+        className={`font-bold leading-tight truncate w-full block text-center
+          ${compact ? "text-xs" : "text-base"}
+          ${isLong ? "max-sm:text-sm max-sm:leading-[1.1] max-sm:line-clamp-2 max-sm:whitespace-normal max-sm:text-balance" : ""}
+        `}
         title={group.correlation}
       >
         {group.correlation}
       </span>
       <div
-        className={`flex shrink-0 ${compact ? "gap-1 mt-0.5" : "gap-5 mt-1"}`}
+        className={`flex shrink-0 ${compact ? "gap-1 mt-0.5" : "gap-5 mt-1"} ${isLong ? "max-sm:mt-0.5" : ""}`}
       >
         {images.map((image, i) => (
           <SolvedGroupItem
