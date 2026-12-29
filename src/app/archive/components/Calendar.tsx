@@ -135,9 +135,9 @@ export default function Calendar({ puzzles, initialDate }: CalendarProps) {
         weekdays: "w-full",
         weekday: "text-center font-bold text-white pb-2",
         week: "w-full",
-        day: "text-center p-1 group",
+        day: "text-center py-1 group",
         day_button:
-          "w-12 h-12 mx-auto flex items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer",
+          "w-full max-w-12 aspect-square mx-auto flex items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer",
         selected: "",
         disabled: "pointer-events-none text-olive-400 opacity-60",
       }}
