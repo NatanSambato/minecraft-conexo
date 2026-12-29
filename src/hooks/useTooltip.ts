@@ -11,7 +11,7 @@ export type TooltipPosition = {
   placement: "cursor" | "above";
 };
 
-export type TooltipHandlers = Pick<
+type TooltipHandlers = Pick<
   React.HTMLAttributes<HTMLElement>,
   | "onPointerEnter"
   | "onPointerLeave"
