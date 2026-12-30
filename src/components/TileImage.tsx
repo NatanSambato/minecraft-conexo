@@ -98,7 +98,7 @@ export default function TileImage({
           className={`absolute ${
             compact
               ? `w-2.5 h-2.5 ${isArrow ? "bottom-0.5 right-0" : "top-1 left-6.5"}`
-              : `w-5 h-5 ${isArrow ? "bottom-1.5 right-3.5" : "top-1.5 right-6"}`
+              : `w-5 h-5 ${isArrow ? "bottom-1.5 right-0.5 sm:right-3.5 short:right-6" : "top-1.5 right-1 sm:right-6 short:right-8.5"}`
           }`}
         >
           <Image
