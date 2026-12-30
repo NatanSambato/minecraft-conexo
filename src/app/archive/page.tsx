@@ -15,7 +15,7 @@ export default async function ArchivePage({
       <div className="flex flex-col gap-2 w-full max-w-xl">
         <Header returnLink="/" />
 
-        <span className="flex justify-center font-bold text-xl tracking-wider">
+        <span className="flex justify-center font-bold text-lg xs:text-xl tracking-wider">
           ARCHIVE
         </span>
 
