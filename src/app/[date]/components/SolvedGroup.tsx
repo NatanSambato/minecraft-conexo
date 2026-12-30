@@ -21,12 +21,12 @@ export default memo(function SolvedGroup({
   return (
     <div
       className={`flex flex-col items-center justify-center rounded-lg ${bgColor}
-        ${compact ? "p-0.5 px-1" : "p-1.5 h-20"}
+        ${compact ? "p-0.5 px-1" : "p-1.5 h-20 short:p-1 short:h-15"}
       `}
     >
       <span
         className={`font-bold leading-tight truncate w-full block text-center
-          ${compact ? "text-xs" : "text-base"}
+          ${compact ? "text-xs" : "text-base short:leading-none"}
           ${isLong ? "max-sm:text-sm max-sm:leading-[1.1] max-sm:line-clamp-2 max-sm:whitespace-normal max-sm:text-balance" : ""}
         `}
         title={group.correlation}
@@ -34,7 +34,7 @@ export default memo(function SolvedGroup({
         {group.correlation}
       </span>
       <div
-        className={`flex shrink-0 max-w-full ${compact ? "gap-1 mt-0.5" : "gap-3 xs:gap-5 mt-1"} ${isLong ? "max-sm:mt-0.5" : ""}`}
+        className={`flex shrink-0 max-w-full ${compact ? "gap-1 mt-0.5" : "gap-3 xs:gap-5 mt-1 short:mt-0"} ${isLong ? "max-sm:mt-0.5" : ""}`}
       >
         {images.map((image, i) => (
           <SolvedGroupItem
