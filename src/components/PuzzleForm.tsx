@@ -325,10 +325,10 @@ export default function PuzzleForm({
         </div>
       )}
 
-      <div className="flex flex-col gap-2">
-        <div className={`${inputStyle} flex flex-col gap-2`}>
-          {/* Data input */}
-          {mode === "create" && (
+      {/* Date, author, id and imported notes */}
+      {mode === "create" && (
+        <div className="flex flex-col gap-2">
+          <div className={`${inputStyle} flex flex-col gap-2`}>
             <div>
               {puzzleExists && (
                 <span className="absolute pl-0.5 -top-5 text-sm text-red-400">
@@ -342,18 +342,13 @@ export default function PuzzleForm({
                 onChange={(e) => onDateChange(e.target.value)}
               />
             </div>
-          )}
 
-          {/* Author input */}
-          <input
-            value={author}
-            placeholder="Author..."
-            className=""
-            onChange={(e) => onAuthorChange(e.target.value)}
-          />
+            <input
+              value={author}
+              placeholder="Author..."
+              onChange={(e) => onAuthorChange(e.target.value)}
+            />
 
-          {/* Id input */}
-          {mode === "create" && (
             <input
               type="number"
               value={id ?? ""}
@@ -363,20 +358,20 @@ export default function PuzzleForm({
                 onIdChange(e.target.value ? Number(e.target.value) : null)
               }
             />
+          </div>
+
+          {/* Notes of an imported suggestion */}
+          {notes && (
+            <textarea
+              value={notes}
+              readOnly
+              aria-label="Notes"
+              className={inputStyle}
+              rows={4}
+            />
           )}
         </div>
-
-        {/* Notes of an imported suggestion */}
-        {mode === "create" && notes && (
-          <textarea
-            value={notes}
-            readOnly
-            aria-label="Notes"
-            className={inputStyle}
-            rows={4}
-          />
-        )}
-      </div>
+      )}
 
       {/* Groups input */}
       <DndContext
@@ -408,15 +403,23 @@ export default function PuzzleForm({
         </SortableContext>
       </DndContext>
 
-      {/* Notes input */}
+      {/* Author and notes inputs */}
       {mode === "suggest" && (
-        <textarea
-          value={notes}
-          placeholder="Notes..."
-          className={`${inputStyle}`}
-          onChange={(e) => onNotesChange(e.target.value)}
-          rows={4}
-        />
+        <div className="flex flex-col gap-2">
+          <input
+            value={author}
+            placeholder="Author..."
+            className={inputStyle}
+            onChange={(e) => onAuthorChange(e.target.value)}
+          />
+          <textarea
+            value={notes}
+            placeholder="Notes..."
+            className={inputStyle}
+            onChange={(e) => onNotesChange(e.target.value)}
+            rows={4}
+          />
+        </div>
       )}
     </div>
   );
