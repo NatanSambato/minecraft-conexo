@@ -34,7 +34,7 @@ export default memo(function SolvedGroup({
         {group.correlation}
       </span>
       <div
-        className={`flex shrink-0 ${compact ? "gap-1 mt-0.5" : "gap-5 mt-1"} ${isLong ? "max-sm:mt-0.5" : ""}`}
+        className={`flex shrink-0 max-w-full ${compact ? "gap-1 mt-0.5" : "gap-3 xs:gap-5 mt-1"} ${isLong ? "max-sm:mt-0.5" : ""}`}
       >
         {images.map((image, i) => (
           <SolvedGroupItem
