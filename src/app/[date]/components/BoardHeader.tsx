@@ -10,7 +10,7 @@ export default function BoardHeader({ dateTitle }: { dateTitle: string }) {
   const activateHint = useGameStore((state) => state.activateHint);
 
   return (
-    <div className="flex items-center justify-between mb-2 xs:pl-1.5 w-full text-xs xs:text-sm sm:text-base whitespace-nowrap">
+    <div className="flex items-center justify-between mb-2 short:mb-0 xs:pl-1.5 w-full text-xs xs:text-sm sm:text-base whitespace-nowrap">
       <div className="flex items-center gap-2 xs:gap-3 sm:gap-6">
         <span className="font-bold">{dateTitle}</span>
 
@@ -29,7 +29,7 @@ export default function BoardHeader({ dateTitle }: { dateTitle: string }) {
         disabled={!canHint}
         onClick={activateHint}
         className="
-          flex items-center gap-1 py-1.5 xs:px-1.5 rounded-lg sm:mr-3 cursor-pointer
+          flex items-center gap-1 py-1.5 short:py-0.5 xs:px-1.5 rounded-lg sm:mr-3 cursor-pointer
           hover:bg-white/10 transition-colors 
           disabled:pointer-events-none disabled:opacity-40
         "

@@ -31,7 +31,7 @@ export default function TileCard({
         {...handlers}
         disabled={disabled}
         className={`group
-                  relative h-20 select-none [-webkit-touch-callout:none] flex items-center justify-center rounded-sm text-center leading-5 font-bold uppercase
+                  relative h-20 short:h-15 select-none [-webkit-touch-callout:none] flex items-center justify-center rounded-sm text-center leading-5 font-bold uppercase
                   ${isSelected ? "bg-amber-600" : "bg-stone-600"}
                   ${disabled ? "" : "cursor-pointer"}
               `}
