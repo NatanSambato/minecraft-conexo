@@ -25,7 +25,7 @@ export default function TileImage({
   const getFontSize = (label: string) => {
     if (label.length > 24) return compact ? "text-[8px]" : "text-xs";
     if (label.length > 14) return compact ? "text-[10px]" : "text-sm";
-    if (label.length > 8) return compact ? "text-[12px]" : "text-md";
+    if (label.length > 8) return compact ? "text-[12px]" : "text-base";
     return compact ? "text-[14px]" : "text-lg";
   };
 
