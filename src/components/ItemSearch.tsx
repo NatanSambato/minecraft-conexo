@@ -32,7 +32,7 @@ export function ItemSearch({ value, onChange, items, ii }: ItemSearchProp) {
     <div className="relative w-full">
       {/* Input field */}
       <input
-        className={`w-full bg-stone-900 rounded py-1 pr-2 text-sm ${image ? "pl-10" : "pl-2"}`}
+        className={`w-full bg-stone-900 rounded py-1 pr-2 text-base lg:text-sm ${image ? "pl-10" : "pl-2"}`}
         value={value}
         placeholder={`Item ${ii + 1}`}
         onChange={(e) => {
