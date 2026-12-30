@@ -111,7 +111,7 @@ function SortableItemCard({
         {...attributes}
         {...listeners}
         tabIndex={-1}
-        className="cursor-grab active:cursor-grabbing touch-none text-white-70 hover:text-white"
+        className="py-2 pl-2 pr-3 -my-2 -ml-2 -mr-3 cursor-grab active:cursor-grabbing touch-none text-white-70 hover:text-white"
         aria-label="Drag to reorder"
       >
         <GripVertical size={18} />
@@ -187,7 +187,7 @@ function SortableGroupCard({
           {...attributes}
           {...listeners}
           tabIndex={-1}
-          className="cursor-grab active:cursor-grabbing touch-none text-white-70 hover:text-white"
+          className="py-2 pl-2 pr-3 -my-2 -ml-2 -mr-3 cursor-grab active:cursor-grabbing touch-none text-white-70 hover:text-white"
           aria-label="Drag to reorder"
         >
           <Grip size={18} />
