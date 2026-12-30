@@ -124,7 +124,7 @@ export default function Calendar({ puzzles, initialDate }: CalendarProps) {
         root: "relative w-full px-4",
         months: "w-full",
         month: "w-full relative flex flex-col",
-        month_caption: "flex items-center justify-center h-10 mb-2 text-lg",
+        month_caption: "flex items-center justify-center h-10 mb-2 text-base xs:text-lg",
         caption_label: "text-white font-bold",
         nav: "absolute top-0 left-0 right-0 flex items-center justify-between h-10 z-10 mx-5 ",
         button_previous:
