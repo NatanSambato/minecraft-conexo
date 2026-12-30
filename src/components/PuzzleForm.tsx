@@ -300,7 +300,7 @@ export default function PuzzleForm({
     <div className="flex flex-col gap-4 w-full max-w-xl lg:w-96 lg:shrink-0 relative">
       {/* Admin action buttons */}
       {mode === "create" && (
-        <div className="absolute -left-7 top-0 flex flex-col gap-2">
+        <div className="flex gap-2 xl:absolute xl:-left-7 xl:top-0 xl:flex-col">
           <IconButton
             title="Import from clipboard"
             icon={<ClipboardPaste size={14} />}
