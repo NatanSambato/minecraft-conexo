@@ -1,5 +1,6 @@
 "use client";
 
+import { getImage } from "@/lib/registry";
 import { RegistryRow } from "@/types";
 import Image from "next/image";
 import { useMemo, useState } from "react";
@@ -25,11 +26,13 @@ export function ItemSearch({ value, onChange, items, ii }: ItemSearchProp) {
     [value, items],
   );
 
+  const image = getImage(value);
+
   return (
     <div className="relative w-full">
       {/* Input field */}
       <input
-        className="w-full bg-stone-900 rounded px-2 py-1 text-sm"
+        className={`w-full bg-stone-900 rounded py-1 pr-2 text-sm ${image ? "pl-10" : "pl-2"}`}
         value={value}
         placeholder={`Item ${ii + 1}`}
         onChange={(e) => {
@@ -39,6 +42,18 @@ export function ItemSearch({ value, onChange, items, ii }: ItemSearchProp) {
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
       />
+      {/* Image of the filled item */}
+      {image && (
+        <div className="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+          <Image
+            src={image}
+            alt=""
+            fill
+            className="object-contain"
+            unoptimized
+          />
+        </div>
+      )}
       {/* Registry dropdown */}
       {open && filtered.length > 0 && (
         <ul className="absolute z-10 w-full bg-gray-800 border border-stone-800 rounded mt-1 max-h-48 overflow-y-auto">
