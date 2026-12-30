@@ -325,42 +325,55 @@ export default function PuzzleForm({
         </div>
       )}
 
-      <div className={`${inputStyle} flex flex-col gap-2`}>
-        {/* Data input */}
-        {mode === "create" && (
-          <div>
-            {puzzleExists && (
-              <span className="absolute pl-0.5 -top-5 text-sm text-red-400">
-                Editing Puzzle
-              </span>
-            )}
-            <input
-              type="date"
-              value={date}
-              className={`${puzzleExists ? "text-red-400" : ""}`}
-              onChange={(e) => onDateChange(e.target.value)}
-            />
-          </div>
-        )}
+      <div className="flex flex-col gap-2">
+        <div className={`${inputStyle} flex flex-col gap-2`}>
+          {/* Data input */}
+          {mode === "create" && (
+            <div>
+              {puzzleExists && (
+                <span className="absolute pl-0.5 -top-5 text-sm text-red-400">
+                  Editing Puzzle
+                </span>
+              )}
+              <input
+                type="date"
+                value={date}
+                className={`${puzzleExists ? "text-red-400" : ""}`}
+                onChange={(e) => onDateChange(e.target.value)}
+              />
+            </div>
+          )}
 
-        {/* Author input */}
-        <input
-          value={author}
-          placeholder="Author..."
-          className=""
-          onChange={(e) => onAuthorChange(e.target.value)}
-        />
-
-        {/* Id input */}
-        {mode === "create" && (
+          {/* Author input */}
           <input
-            type="number"
-            value={id ?? ""}
-            placeholder="Id..."
-            className={`${idExists ? "text-red-400" : ""}`}
-            onChange={(e) =>
-              onIdChange(e.target.value ? Number(e.target.value) : null)
-            }
+            value={author}
+            placeholder="Author..."
+            className=""
+            onChange={(e) => onAuthorChange(e.target.value)}
+          />
+
+          {/* Id input */}
+          {mode === "create" && (
+            <input
+              type="number"
+              value={id ?? ""}
+              placeholder="Id..."
+              className={`${idExists ? "text-red-400" : ""}`}
+              onChange={(e) =>
+                onIdChange(e.target.value ? Number(e.target.value) : null)
+              }
+            />
+          )}
+        </div>
+
+        {/* Notes of an imported suggestion */}
+        {mode === "create" && notes && (
+          <textarea
+            value={notes}
+            readOnly
+            aria-label="Notes"
+            className={inputStyle}
+            rows={4}
           />
         )}
       </div>
@@ -396,13 +409,15 @@ export default function PuzzleForm({
       </DndContext>
 
       {/* Notes input */}
-      <textarea
-        value={notes}
-        placeholder="Notes..."
-        className={`${inputStyle}`}
-        onChange={(e) => onNotesChange(e.target.value)}
-        rows={4}
-      />
+      {mode === "suggest" && (
+        <textarea
+          value={notes}
+          placeholder="Notes..."
+          className={`${inputStyle}`}
+          onChange={(e) => onNotesChange(e.target.value)}
+          rows={4}
+        />
+      )}
     </div>
   );
 }
