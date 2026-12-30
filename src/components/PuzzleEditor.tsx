@@ -230,11 +230,11 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
 
         {/* Lifetime puzzle groups */}
         {mode === "create" && puzzles && (
-          <div className="flex flex-col gap-2 w-full mt-5">
+          <div className="flex flex-col gap-2 w-full mt-5 pl-6 pr-3 sm:px-0 lg:pr-3 xl:pr-0">
             {puzzles.map((puzzle) => (
               <div
                 key={puzzle.id}
-                className="flex items-center justify-center align-middle gap-2 relative"
+                className="grid grid-cols-2 sm:grid-cols-4 items-center gap-2 relative"
               >
                 <div className="absolute -left-7 flex flex-col items-center gap-0.5">
                   {/* Date */}
@@ -257,7 +257,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
                 </div>
 
                 {/* Delete button */}
-                <div className="absolute -right-4 top-5">
+                <div className="absolute -right-4 top-1/2 -translate-y-1/2">
                   <button
                     type="button"
                     title="Delete puzzle"
@@ -281,7 +281,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
                 </div>
 
                 {puzzle.groups.map((group, gi) => (
-                  <div key={`${puzzle.id}-${gi}`} className="flex-1 min-w-0">
+                  <div key={`${puzzle.id}-${gi}`} className="min-w-0">
                     <SolvedGroup group={group} compact />
                   </div>
                 ))}
