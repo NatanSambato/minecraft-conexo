@@ -221,7 +221,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
             await handleSave();
             handleClear();
           }}
-          className="px-4 py-2 bg-green-600 rounded font-bold hover:bg-green-500 cursor-pointer"
+          className="px-4 py-2 bg-white text-black rounded font-bold hover:bg-gray-200 cursor-pointer"
         >
           {mode === "create" ? "Save" : "Suggest"} Puzzle
         </button>
