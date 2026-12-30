@@ -243,7 +243,7 @@ export default function RegistryTable({ items }: { items: RegistryRow[] }) {
                           <button
                             key={title}
                             type="button"
-                            title="title"
+                            title={title}
                             onClick={onClick}
                             className={`flex items-center justify-center p-1 rounded text-white ${bg} hover:opacity-80 cursor-pointer`}
                           >
