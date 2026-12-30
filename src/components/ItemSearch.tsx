@@ -2,7 +2,7 @@
 
 import { RegistryRow } from "@/types";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 interface ItemSearchProp {
   value: string;
@@ -12,22 +12,17 @@ interface ItemSearchProp {
 }
 
 export function ItemSearch({ value, onChange, items, ii }: ItemSearchProp) {
-  const [query, setQuery] = useState(value);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setQuery(value);
-  }, [value]);
 
   const filtered = useMemo(
     () =>
-      query.length < 1
+      value.length < 1
         ? []
         : items
-            .filter((i) => i.name.toLowerCase().includes(query.toLowerCase()))
+            .filter((i) => i.name.toLowerCase().includes(value.toLowerCase()))
             .sort((a, b) => a.name.localeCompare(b.name))
             .slice(0, 20),
-    [query, items],
+    [value, items],
   );
 
   return (
@@ -35,14 +30,11 @@ export function ItemSearch({ value, onChange, items, ii }: ItemSearchProp) {
       {/* Input field */}
       <input
         className="w-full bg-stone-900 rounded px-2 py-1 text-sm"
-        value={query}
+        value={value}
         placeholder={`Item ${ii + 1}`}
         onChange={(e) => {
-          const value = e.target.value;
-
-          setQuery(value);
           setOpen(true);
-          onChange(value);
+          onChange(e.target.value);
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
@@ -56,7 +48,6 @@ export function ItemSearch({ value, onChange, items, ii }: ItemSearchProp) {
               className="flex items-center gap-2 px-2 py-1 hover:bg-white/10 transition-colors cursor-pointer text-sm"
               onMouseDown={() => {
                 onChange(item.name);
-                setQuery(item.name);
                 setOpen(false);
               }}
             >
