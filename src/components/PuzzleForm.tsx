@@ -157,7 +157,7 @@ function SortableGroupCard({
     <div
       ref={setNodeRef}
       style={style}
-      className={`flex flex-col gap-2 p-4 rounded-lg ${getGroupColor(group.color)}`}
+      className={`flex flex-col gap-2 p-3 rounded-lg ${getGroupColor(group.color)}`}
     >
       {/* Correlation input */}
       <div className="flex items-center justify-center gap-2">
