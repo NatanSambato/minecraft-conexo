@@ -297,7 +297,7 @@ export default function PuzzleForm({
   const idExists = puzzles && puzzles.some((p) => p.id === id);
 
   return (
-    <div className="flex flex-col gap-4 w-full max-w-xl lg:w-96 lg:shrink-0 relative">
+    <div className="flex flex-col gap-4 w-full max-w-xl lg:w-md lg:shrink-0 relative">
       {/* Admin action buttons */}
       {mode === "create" && (
         <div className="flex gap-2 xl:absolute xl:-left-7 xl:top-0 xl:flex-col">

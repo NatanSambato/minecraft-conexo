@@ -183,7 +183,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
         onRandomize={handleRandomize}
       />
 
-      <div className="flex flex-col gap-5 w-full max-w-xl">
+      <div className="flex flex-col gap-5 w-full max-w-xl min-w-0">
         {/* Tile Grid - Preview */}
         <div className="grid grid-cols-4 gap-2 w-full max-w-xl">
           {groups.flatMap((g) =>
