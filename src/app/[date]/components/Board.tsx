@@ -58,7 +58,7 @@ export default function Board({ puzzle }: { puzzle: Puzzle }) {
             title="Suggest a game"
           >
             <span className="text-sm">Submitted by: </span>
-            <span className="text-md font-bold">{puzzle.author}</span>
+            <span className="text-base font-bold">{puzzle.author}</span>
           </Link>
         </div>
       </div>
