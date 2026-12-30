@@ -237,7 +237,7 @@ export default function RegistryTable({ items }: { items: RegistryRow[] }) {
                 <td className="p-2 relative">
                   {/* Row edit action buttons - dev only */}
                   {isHovered && (
-                    <div className="absolute left-0 top-1/2 -translate-x-full -translate-y-1/2 flex flex-col gap-0.5 pr-1">
+                    <div className="absolute right-0 xl:right-auto xl:left-0 xl:-translate-x-full top-1/2 -translate-y-1/2 flex flex-col gap-0.5 pr-1">
                       <div className="grid grid-cols-2 gap-0.5">
                         {actions.map(({ title, icon: Icon, bg, onClick }) => (
                           <button
