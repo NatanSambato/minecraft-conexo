@@ -230,7 +230,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
 
         {/* Lifetime puzzle groups */}
         {mode === "create" && puzzles && (
-          <div className="flex flex-col gap-2 w-full mt-5 pl-6 pr-3 sm:px-0 lg:pr-3 xl:pr-0">
+          <div className="flex flex-col gap-5 sm:gap-2 w-full mt-5 pl-6 pr-3 sm:px-0 lg:pr-3 xl:pr-0">
             {puzzles.map((puzzle) => (
               <div
                 key={puzzle.id}
