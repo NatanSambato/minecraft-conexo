@@ -127,6 +127,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
     setGroups(emptyGroups());
     setDate("");
     setAuthor("");
+    setNotes("");
     setId(null);
     setOldDate(null);
   };
