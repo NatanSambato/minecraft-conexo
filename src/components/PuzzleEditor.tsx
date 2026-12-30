@@ -157,7 +157,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
   };
 
   return (
-    <div className="flex flex-col items-center lg:flex-row lg:items-start justify-center gap-10 w-full max-w-7xl mx-auto px-2">
+    <div className="flex flex-col items-center lg:flex-row lg:items-start justify-center gap-5 lg:gap-10 w-full max-w-7xl mx-auto px-2">
       {/* Form */}
       <PuzzleForm
         mode={mode}
