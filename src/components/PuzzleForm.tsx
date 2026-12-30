@@ -46,7 +46,6 @@ interface PuzzleFormProp {
   onAuthorChange: (v: string) => void;
   onNotesChange: (v: string) => void;
   onIdChange: (v: number | null) => void;
-  onSave: () => Promise<void>;
   onImport: (puzzle: string) => void;
   onClear: () => void;
   onRandomize: () => void;
@@ -270,7 +269,6 @@ export default function PuzzleForm({
   onAuthorChange,
   onNotesChange,
   onIdChange,
-  onSave,
   onImport,
   onClear,
   onRandomize,
@@ -405,17 +403,6 @@ export default function PuzzleForm({
         onChange={(e) => onNotesChange(e.target.value)}
         rows={4}
       />
-
-      {/* Save/Suggest button  */}
-      <button
-        onClick={async () => {
-          await onSave?.();
-          onClear();
-        }}
-        className="px-4 py-2 bg-green-600 rounded font-bold hover:bg-green-500"
-      >
-        {mode === "create" ? "Save " : "Suggest "} Puzzle
-      </button>
     </div>
   );
 }

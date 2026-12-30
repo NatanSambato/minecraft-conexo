@@ -177,7 +177,6 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
         onAuthorChange={setAuthor}
         onNotesChange={setNotes}
         onIdChange={setId}
-        onSave={handleSave}
         onImport={handleImport}
         onClear={handleClear}
         onRandomize={handleRandomize}
@@ -213,6 +212,18 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
             }),
           )}
         </div>
+
+        {/* Save/Suggest button */}
+        <button
+          type="button"
+          onClick={async () => {
+            await handleSave();
+            handleClear();
+          }}
+          className="px-4 py-2 bg-green-600 rounded font-bold hover:bg-green-500 cursor-pointer"
+        >
+          {mode === "create" ? "Save" : "Suggest"} Puzzle
+        </button>
 
         {/* Lifetime puzzle groups */}
         {mode === "create" && puzzles && (
