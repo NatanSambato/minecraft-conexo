@@ -196,6 +196,7 @@ function SortableGroupCard({
 
       {/* Item input */}
       <DndContext
+        id={`items-${group.id}`}
         sensors={sensors}
         collisionDetection={closestCenter}
         onDragEnd={handleItemDragEnd}
@@ -375,6 +376,7 @@ export default function PuzzleForm({
 
       {/* Groups input */}
       <DndContext
+        id="groups"
         sensors={sensors}
         collisionDetection={closestCenter}
         onDragEnd={handleDragEnd}
