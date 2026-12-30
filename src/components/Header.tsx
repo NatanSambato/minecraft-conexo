@@ -18,7 +18,7 @@ export default function Header({ returnLink }: { returnLink: string }) {
         <ArrowLeft size={22} />
       </Link>
 
-      <span className="font-black uppercase text-2xl">Minecraft Conexo</span>
+      <span className="font-black uppercase text-xl xs:text-2xl whitespace-nowrap">Minecraft Conexo</span>
 
       <IconButton onClick={() => setIsHelpOpen(true)}>
         <CircleQuestionMark size={22} />
