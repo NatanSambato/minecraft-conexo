@@ -53,7 +53,7 @@ export default function Board({ puzzle, items }: BoardProps) {
       <div className="flex flex-col gap-2 w-full max-w-148 px-2">
         <Header returnLink={`/archive?date=${puzzle.date}`} />
 
-        <BoardHeader dateTitle={puzzle.date} />
+        <BoardHeader puzzle={puzzle} />
 
         {solvedGroups.map((group) => (
           <SolvedGroup key={group.id} group={group} lookup={lookup} />
