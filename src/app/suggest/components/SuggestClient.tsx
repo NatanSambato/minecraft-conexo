@@ -12,7 +12,11 @@ export default function SuggestClient({ items }: { items: RegistryRow[] }) {
         const form = new FormData();
         form.append(
           "entry.1759404553",
-          JSON.stringify({ author, groups, notes }),
+          JSON.stringify({
+            author: author.trim() || "Anonymous",
+            groups,
+            notes,
+          }),
         );
         try {
           // no-cors hides the response, so this only catches a failed request

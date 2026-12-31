@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { Group, Puzzle, RegistryRow } from "@/types";
 import TileCard from "./TileCard";
 import PuzzleForm from "@/components/PuzzleForm";
@@ -40,6 +41,12 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
   const [notes, setNotes] = useState("");
   const [id, setId] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
+  const [showMissing, setShowMissing] = useState(false);
+  const editorRef = useRef<HTMLDivElement>(null);
+
+  const hasMissing = groups.some((g) =>
+    [g.correlation, ...g.items].some((field) => !field.trim()),
+  );
 
   const updateCorrelation = (gi: number, value: string) =>
     setGroups((prev) =>
@@ -102,6 +109,26 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
   const handleSave = async () => {
     if (!onSave) return;
 
+    if (mode === "suggest" && hasMissing) {
+      // Render the highlights first, so the first empty field can be focused
+      flushSync(() => {
+        setShowMissing(true);
+        // Empty the fields with only spaces, to show their red placeholder
+        const clearBlank = (field: string) => (field.trim() ? field : "");
+        setGroups((prev) =>
+          prev.map((g) => ({
+            ...g,
+            correlation: clearBlank(g.correlation),
+            items: g.items.map(clearBlank),
+          })),
+        );
+      });
+      editorRef.current
+        ?.querySelector<HTMLInputElement>('[aria-invalid="true"]')
+        ?.focus();
+      return;
+    }
+
     setSaving(true);
     try {
       const saved = await onSave({ id, date, author, notes, groups, oldDate });
@@ -139,6 +166,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
     setNotes("");
     setId(null);
     setOldDate(null);
+    setShowMissing(false);
   };
 
   const handleRandomize = () => {
@@ -166,7 +194,10 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
   };
 
   return (
-    <div className="flex flex-col items-center lg:flex-row lg:items-start justify-center gap-5 lg:gap-10 w-full max-w-7xl mx-auto px-2">
+    <div
+      ref={editorRef}
+      className="flex flex-col items-center lg:flex-row lg:items-start justify-center gap-5 lg:gap-10 w-full max-w-7xl mx-auto px-2"
+    >
       {/* Form */}
       <PuzzleForm
         mode={mode}
@@ -177,6 +208,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
         author={author}
         notes={notes}
         id={id}
+        showMissing={showMissing}
         onUpdateCorrelation={updateCorrelation}
         onUpdateItem={updateItem}
         onReorderGroups={handleReorderGroups}
@@ -233,6 +265,11 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
           >
             {mode === "create" ? "Save" : "Suggest"} Puzzle
           </button>
+          {showMissing && hasMissing && (
+            <p role="alert" className="col-span-4 text-center text-sm text-red-400">
+              Fill in the highlighted fields to suggest your puzzle
+            </p>
+          )}
         </div>
 
         {/* Lifetime puzzle groups */}
