@@ -10,10 +10,12 @@ import Header from "@/components/Header";
 import { useProgress } from "@/hooks/useProgress";
 import { loadRegistry } from "@/lib/registry";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 await loadRegistry();
 
 export default function Board({ puzzle }: { puzzle: Puzzle }) {
+  const previewKey = useSearchParams().get("key");
   const { loadProgress } = useProgress(puzzle);
   const tiles = useGameStore((state) => state.tiles);
   const solvedGroups = useGameStore((state) => state.solvedGroups);
@@ -53,7 +55,13 @@ export default function Board({ puzzle }: { puzzle: Puzzle }) {
         {/* Author credit. The negative margin cancels the body's bottom padding */}
         <div className="pt-13 short:pt-0 short:-mt-1 short:-mb-9 text-center">
           <Link
-            href={"/suggest"}
+            href={{
+              pathname: "/suggest",
+              query: {
+                date: puzzle.date,
+                ...(previewKey && { key: previewKey }),
+              },
+            }}
             className="hover:bg-white/10 rounded-lg p-1.5 short:py-0.5"
             title="Suggest a game"
           >
