@@ -18,6 +18,13 @@ export interface Puzzle {
   groups: Group[];
 }
 
+/** What the archive calendar gets about a puzzle. Never add groups or answers. */
+export interface CalendarPuzzle {
+  id: number;
+  date: string;
+  items?: string[]; // only for overhauled puzzles, to detect outdated saves
+}
+
 export type GameStatus = "playing" | "won";
 
 export interface SavedProgress {

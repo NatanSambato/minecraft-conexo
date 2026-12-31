@@ -2,7 +2,7 @@
 
 import { DayPicker } from "react-day-picker";
 import { useRouter } from "next/navigation";
-import type { Puzzle, SavedProgress } from "@/types";
+import type { CalendarPuzzle, SavedProgress } from "@/types";
 import { getProgress } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { buildKey } from "@/hooks/useProgress";
@@ -14,7 +14,7 @@ const toDate = (dateStr: string) => {
 };
 
 interface CalendarProps {
-  puzzles: Puzzle[]; // e.g. ['2026-04-17', '2026-04-18']
+  puzzles: CalendarPuzzle[];
   initialDate?: string;
 }
 
@@ -64,10 +64,13 @@ export default function Calendar({ puzzles, initialDate }: CalendarProps) {
     if (next) setMonth(next);
   };
 
-  const isStale = (p: Puzzle) => {
+  const isStale = (p: CalendarPuzzle) => {
     const saved = progress[buildKey(p.id)];
     if (!saved) return false;
-    return wasOverhauled(p.id) && !puzzleContentMatches(p, saved.itemLabels);
+    return (
+      wasOverhauled(p.id) &&
+      !puzzleContentMatches(p.items ?? [], saved.itemLabels)
+    );
   };
 
   const wonDays = puzzles
