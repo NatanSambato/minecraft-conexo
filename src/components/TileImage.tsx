@@ -83,13 +83,15 @@ export default function TileImage({
 
       {/* Wax Overlay */}
       {isWaxed && (
-        <Image
-          src="/images/tile-overlays/wax-effect-overlay.png"
-          alt="waxed"
-          fill
-          sizes={sizes}
-          className="object-contain pointer-events-none"
-        />
+        <div className={`absolute ${compact ? "inset-0.75" : "inset-0"}`}>
+          <Image
+            src="/images/tile-overlays/wax-effect-overlay.png"
+            alt="waxed"
+            fill
+            sizes={sizes}
+            className="object-contain pointer-events-none"
+          />
+        </div>
       )}
 
       {/* Potion && Arrows Effect Overlay */}
@@ -97,7 +99,7 @@ export default function TileImage({
         <div
           className={`absolute ${
             compact
-              ? `w-2.5 h-2.5 ${isArrow ? "bottom-0.5 right-0" : "top-1 left-6.5"}`
+              ? `w-2.5 h-2.5 ${isArrow ? "bottom-0.5 right-0" : "top-1 -right-px"}`
               : `w-5 h-5 ${isArrow ? "bottom-1.5 right-0.5 sm:right-3.5 short:right-6" : "top-1.5 right-1 sm:right-6 short:right-8.5"}`
           }`}
         >
