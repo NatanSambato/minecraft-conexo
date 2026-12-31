@@ -51,7 +51,7 @@ export default function Board({ puzzle }: { puzzle: Puzzle }) {
         </div>
 
         {/* Author credit */}
-        <div className="py-13 text-center">
+        <div className="pt-13 text-center">
           <Link
             href={"/suggest"}
             className="hover:bg-white/10 rounded-lg p-1.5"
