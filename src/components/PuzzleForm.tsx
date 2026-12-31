@@ -36,6 +36,7 @@ interface PuzzleFormProp {
   author?: string;
   notes?: string;
   id?: number | null;
+  showMissing?: boolean; // highlight empty group fields
   onUpdateCorrelation: (gi: number, v: string) => void;
   onUpdateItem: (gi: number, ii: number, v: string) => void;
   onReorderGroups: (newGroups: Group[]) => void;
@@ -55,6 +56,7 @@ interface SortableGroupProps {
   group: Group;
   gi: number;
   items: RegistryRow[];
+  showMissing?: boolean;
   onUpdateCorrelation: (gi: number, v: string) => void;
   onUpdateItem: (gi: number, ii: number, v: string) => void;
   onReorderItems: (gi: number, v: string[]) => void;
@@ -68,6 +70,7 @@ interface SortableItemProps {
   gi: number;
   item: string;
   items: RegistryRow[];
+  showMissing?: boolean;
   onUpdateItem: (gi: number, ii: number, v: string) => void;
 }
 
@@ -79,6 +82,7 @@ function SortableItemCard({
   gi,
   item,
   items,
+  showMissing,
   onUpdateItem,
 }: SortableItemProps) {
   const { attributes, listeners, setNodeRef, transform, isDragging } =
@@ -106,6 +110,7 @@ function SortableItemCard({
         }}
         items={items}
         ii={ii}
+        invalid={showMissing && !item.trim()}
       />
       <button
         {...attributes}
@@ -126,12 +131,15 @@ function SortableGroupCard({
   group,
   gi,
   items,
+  showMissing,
   onUpdateCorrelation,
   onUpdateItem,
   onReorderItems,
   onClearGroup,
   onRandomizeGroup,
 }: SortableGroupProps) {
+  const missingName = showMissing && !group.correlation.trim();
+
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useSortable({ id: group.id });
 
@@ -178,7 +186,8 @@ function SortableGroupCard({
         </div>
 
         <input
-          className="w-full bg-stone-900 rounded px-2 py-1 font-bold"
+          className={`w-full bg-stone-900 rounded px-2 py-1 font-bold ${missingName ? "placeholder:text-red-400" : ""}`}
+          aria-invalid={missingName}
           placeholder={`Group ${gi + 1}`}
           value={group.correlation}
           onChange={(e) => onUpdateCorrelation(gi, e.target.value)}
@@ -214,6 +223,7 @@ function SortableGroupCard({
                 gi={gi}
                 item={item}
                 items={items}
+                showMissing={showMissing}
                 onUpdateItem={onUpdateItem}
               ></SortableItemCard>
             ))}
@@ -260,6 +270,7 @@ export default function PuzzleForm({
   author,
   notes,
   id,
+  showMissing,
   onUpdateCorrelation,
   onUpdateItem,
   onReorderGroups,
@@ -392,6 +403,7 @@ export default function PuzzleForm({
                 group={group}
                 gi={gi}
                 items={items}
+                showMissing={showMissing}
                 onUpdateCorrelation={onUpdateCorrelation}
                 onUpdateItem={onUpdateItem}
                 onReorderItems={onReorderItems}

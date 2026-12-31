@@ -10,9 +10,16 @@ interface ItemSearchProp {
   onChange: (v: string) => void;
   items: RegistryRow[];
   ii: number;
+  invalid?: boolean;
 }
 
-export function ItemSearch({ value, onChange, items, ii }: ItemSearchProp) {
+export function ItemSearch({
+  value,
+  onChange,
+  items,
+  ii,
+  invalid,
+}: ItemSearchProp) {
   const [open, setOpen] = useState(false);
 
   const filtered = useMemo(
@@ -32,7 +39,8 @@ export function ItemSearch({ value, onChange, items, ii }: ItemSearchProp) {
     <div className="relative w-full">
       {/* Input field */}
       <input
-        className={`w-full bg-stone-900 rounded py-1 pr-2 text-base lg:text-sm ${image ? "pl-10" : "pl-2"}`}
+        className={`w-full bg-stone-900 rounded py-1 pr-2 text-base lg:text-sm ${image ? "pl-10" : "pl-2"} ${invalid ? "placeholder:text-red-400" : ""}`}
+        aria-invalid={invalid}
         value={value}
         placeholder={`Item ${ii + 1}`}
         onChange={(e) => {
