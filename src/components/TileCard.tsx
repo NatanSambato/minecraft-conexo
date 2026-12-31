@@ -46,11 +46,8 @@ export default function TileCard({
         {/* Hint Overlay*/}
         {isHinted && (
           <div
-            className="absolute top-0 right-0 w-0 h-0"
-            style={{
-              borderTop: `30px solid ${groupHex}`,
-              borderLeft: "30px solid transparent",
-            }}
+            className="absolute top-0 right-0 size-5 sm:size-7.5 short:size-5.5 [clip-path:polygon(0_0,100%_0,100%_100%)]"
+            style={{ backgroundColor: groupHex }}
           />
         )}
       </Tag>
