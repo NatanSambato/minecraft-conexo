@@ -50,8 +50,8 @@ export default function Board({ puzzle }: { puzzle: Puzzle }) {
           ))}
         </div>
 
-        {/* Author credit */}
-        <div className="pt-13 short:pt-0 short:-mt-1 text-center">
+        {/* Author credit. The negative margin cancels the body's bottom padding */}
+        <div className="pt-13 short:pt-0 short:-mt-1 short:-mb-9 text-center">
           <Link
             href={"/suggest"}
             className="hover:bg-white/10 rounded-lg p-1.5 short:py-0.5"
