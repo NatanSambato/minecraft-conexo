@@ -19,7 +19,10 @@ export const loadProgressFromStorage = (
 
     if (
       wasOverhauled(puzzle.id) &&
-      !puzzleContentMatches(puzzle, saved.itemLabels)
+      !puzzleContentMatches(
+        puzzle.groups.flatMap((g) => g.items),
+        saved.itemLabels,
+      )
     ) {
       localStorage.removeItem(buildKey(puzzle.id));
       return null;
