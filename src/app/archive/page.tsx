@@ -1,6 +1,6 @@
 import Calendar from "./components/Calendar";
 import Header from "@/components/Header";
-import { getAllPuzzles } from "@/lib/puzzles";
+import { getCalendarPuzzles } from "@/lib/puzzles";
 
 export default async function ArchivePage({
   searchParams,
@@ -8,7 +8,7 @@ export default async function ArchivePage({
   searchParams: Promise<{ date?: string }>;
 }) {
   const { date } = await searchParams;
-  const puzzles = getAllPuzzles();
+  const puzzles = getCalendarPuzzles();
 
   return (
     <div className="flex flex-col items-center">

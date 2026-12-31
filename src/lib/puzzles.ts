@@ -1,6 +1,7 @@
 import path from "path";
 import fs from "fs";
-import { Puzzle } from "@/types";
+import type { CalendarPuzzle, Puzzle } from "@/types";
+import { wasOverhauled } from "./puzzleOverhauls";
 import { getTodaysDate } from "@/lib/gameUtils";
 
 export const PUZZLES_DIR = path.join(
@@ -35,6 +36,23 @@ export function getAllPuzzles(): Puzzle[] {
   }
 
   return puzzles.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/**
+ * Puzzles for the archive calendar, safe to send to the browser: no answers,
+ * and no future puzzles unless unreleased ones are enabled.
+ */
+export function getCalendarPuzzles(): CalendarPuzzle[] {
+  const today = getTodaysDate();
+  const showFuture = process.env.NEXT_PUBLIC_SHOW_UNRELEASED_PUZZLES === "true";
+
+  return getAllPuzzles()
+    .filter((p) => showFuture || p.date <= today)
+    .map((p) => ({
+      id: p.id,
+      date: p.date,
+      ...(wasOverhauled(p.id) && { items: p.groups.flatMap((g) => g.items) }),
+    }));
 }
 
 export function getPuzzleByDate(date: string): Puzzle | null {
