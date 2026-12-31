@@ -14,8 +14,7 @@ function resolvePuzzle(date: string, key?: string) {
   if (!puzzle || !puzzle.groups) return null;
 
   const isFutureDate = date > getTodaysDate();
-  const validKey =
-    key !== undefined && decodeURIComponent(key) === process.env.PREVIEW_KEY;
+  const validKey = key !== undefined && key === process.env.PREVIEW_KEY;
   const accessible =
     !isFutureDate ||
     validKey ||
