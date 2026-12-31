@@ -36,12 +36,15 @@ export default function TileCard({
                   ${disabled ? "" : "cursor-pointer"}
               `}
       >
-        <TileImage
-          image={image}
-          label={label}
-          loading="eager"
-          sizes="(max-width: 576px) 25vw, 144px"
-        />
+        {/* Extra room around the image on phones held upright */}
+        <div className="absolute inset-1 sm:inset-0 short:inset-0">
+          <TileImage
+            image={image}
+            label={label}
+            loading="eager"
+            sizes="(max-width: 576px) 25vw, 144px"
+          />
+        </div>
 
         {/* Hint Overlay*/}
         {isHinted && (
