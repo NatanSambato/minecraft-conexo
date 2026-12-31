@@ -51,10 +51,10 @@ export default function Board({ puzzle }: { puzzle: Puzzle }) {
         </div>
 
         {/* Author credit */}
-        <div className="pt-13 text-center">
+        <div className="pt-13 short:pt-0 short:-mt-1 text-center">
           <Link
             href={"/suggest"}
-            className="hover:bg-white/10 rounded-lg p-1.5"
+            className="hover:bg-white/10 rounded-lg p-1.5 short:py-0.5"
             title="Suggest a game"
           >
             <span className="text-sm">Submitted by: </span>
