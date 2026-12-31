@@ -21,6 +21,7 @@ interface Props {
   mode?: "create" | "suggest";
   items: RegistryRow[];
   puzzles?: Puzzle[];
+  /** Resolves to whether the puzzle was saved. If not, the form keeps its contents. */
   onSave?: (puzzle: {
     id: number | null;
     date: string;
@@ -28,7 +29,7 @@ interface Props {
     notes?: string;
     groups: Group[];
     oldDate: string | null;
-  }) => Promise<void>;
+  }) => Promise<boolean>;
 }
 
 export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
@@ -38,6 +39,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
   const [author, setAuthor] = useState("");
   const [notes, setNotes] = useState("");
   const [id, setId] = useState<number | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const updateCorrelation = (gi: number, value: string) =>
     setGroups((prev) =>
@@ -98,8 +100,15 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
   };
 
   const handleSave = async () => {
-    await onSave?.({ id, date, author, notes, groups, oldDate });
-    setOldDate(null);
+    if (!onSave) return;
+
+    setSaving(true);
+    try {
+      const saved = await onSave({ id, date, author, notes, groups, oldDate });
+      if (saved) handleClear();
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleImport = (json: string) => {
@@ -218,11 +227,9 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
         <div className="grid grid-cols-4 gap-2 w-full max-w-xl">
           <button
             type="button"
-            onClick={async () => {
-              await handleSave();
-              handleClear();
-            }}
-            className="col-span-4 sm:col-span-2 sm:col-start-2 px-4 py-2 bg-white text-black rounded font-bold hover:bg-gray-200 cursor-pointer"
+            disabled={saving}
+            onClick={handleSave}
+            className="col-span-4 sm:col-span-2 sm:col-start-2 px-4 py-2 bg-white text-black rounded font-bold hover:bg-gray-200 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
           >
             {mode === "create" ? "Save" : "Suggest"} Puzzle
           </button>
