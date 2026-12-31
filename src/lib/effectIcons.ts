@@ -1,5 +1,3 @@
-import { getImage } from "./registry";
-
 // null = custom image, no effect icon overlay
 export const EFFECT_ICON: Record<string, string | null> = {
   "Night Vision": "night vision",
@@ -42,12 +40,11 @@ export const EFFECT_ICON: Record<string, string | null> = {
   Sharing: "sharing",
 };
 
-export function getEffectIcon(itemLabel: string): string | null {
+export function getEffectKey(itemLabel: string): string | null {
   // Matches 'Potion of Night Vision' and 'Arrow of Night Vision'
   const match = itemLabel.match(/^(?:Potion|Arrow|Splash Potion|Lingering Potion) of (.+)$/);
   if (!match) return null;
 
   const registryKey = EFFECT_ICON[match[1]];
-  if (registryKey === undefined || registryKey === null) return null;
-  return getImage(registryKey);
+  return registryKey ?? null;
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { getImage } from "@/lib/registry";
 import { RegistryRow } from "@/types";
 import Image from "next/image";
 import { useMemo, useState } from "react";
@@ -10,6 +9,7 @@ interface ItemSearchProp {
   onChange: (v: string) => void;
   items: RegistryRow[];
   ii: number;
+  image: string | null;
   invalid?: boolean;
 }
 
@@ -18,6 +18,7 @@ export function ItemSearch({
   onChange,
   items,
   ii,
+  image,
   invalid,
 }: ItemSearchProp) {
   const [open, setOpen] = useState(false);
@@ -32,8 +33,6 @@ export function ItemSearch({
             .slice(0, 20),
     [value, items],
   );
-
-  const image = getImage(value);
 
   return (
     <div className="relative w-full">

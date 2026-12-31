@@ -1,5 +1,5 @@
 import { getGroupColor } from "@/lib/gameUtils";
-import { getImage } from "@/lib/registry";
+import type { ItemLookup } from "@/lib/itemInfo";
 import type { Group } from "@/types";
 import { SolvedGroupItem } from "./SolvedGroupItem";
 import { memo } from "react";
@@ -9,13 +9,14 @@ const MAX_ONE_LINE_LENGTH = 35;
 
 export default memo(function SolvedGroup({
   group,
+  lookup,
   compact,
 }: {
   group: Group;
+  lookup: ItemLookup;
   compact?: boolean;
 }) {
   const bgColor = getGroupColor(group.color);
-  const images = group.items.map((item) => getImage(item));
   const isLong = !compact && group.correlation.length > MAX_ONE_LINE_LENGTH;
 
   return (
@@ -36,11 +37,11 @@ export default memo(function SolvedGroup({
       <div
         className={`flex shrink-0 max-w-full ${compact ? "gap-1 mt-0.5" : "gap-3 xs:gap-5 mt-1 short:mt-0"} ${isLong ? "max-sm:mt-0.5" : ""}`}
       >
-        {images.map((image, i) => (
+        {group.items.map((label, i) => (
           <SolvedGroupItem
-            key={group.items[i] || i}
-            image={image}
-            label={group.items[i]}
+            key={label || i}
+            info={lookup(label)}
+            label={label}
             size={compact ? 27 : 35}
           />
         ))}
