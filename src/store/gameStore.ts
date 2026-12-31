@@ -55,10 +55,15 @@ const useGameStore = create<GameState>((set, get) => ({
     localStorage.setItem(`tile_order_${puzzle.id}`, JSON.stringify(orderedTiles.map(t => t.id)))
 
 
+    // Saves keep a copy of each solved group, whose items may have been renamed since
+    const solvedGroups = (savedProgress?.solvedGroups ?? []).map(
+      (saved) => puzzle.groups.find((g) => g.id === saved.id) ?? saved,
+    );
+
     set({
       puzzle,
       tiles: orderedTiles,
-      solvedGroups: savedProgress?.solvedGroups ?? [],
+      solvedGroups,
       attempts: savedProgress?.attempts ?? 0,
       hintsUsed: savedProgress?.hintsUsed ?? 0,
       hintedGroups: savedProgress?.hintedGroups ?? {},

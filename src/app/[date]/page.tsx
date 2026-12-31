@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { getPuzzleByDate } from "@/lib/puzzles";
 import { getTodaysDate } from "@/lib/gameUtils";
 import type { Metadata } from "next";
+import { getItem } from "@/lib/registry";
+import { buildItemInfo } from "@/lib/itemInfo";
 import Board from "./components/Board";
 
 type Props = {
@@ -46,5 +48,11 @@ export default async function GamePage({ params, searchParams }: Props) {
 
   if (!puzzle) notFound();
 
-  return <Board puzzle={puzzle} />;
+  const items = Object.fromEntries(
+    puzzle.groups
+      .flatMap((g) => g.items)
+      .map((label) => [label, buildItemInfo(label, getItem)]),
+  );
+
+  return <Board puzzle={puzzle} items={items} />;
 }

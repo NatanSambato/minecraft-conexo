@@ -1,24 +1,41 @@
 "use client";
 
 import useGameStore from "@/store/gameStore";
-import { Puzzle } from "@/types";
-import { useEffect } from "react";
+import type { Group, Puzzle, Tile as TileType } from "@/types";
+import { useCallback, useEffect } from "react";
 import SolvedGroup from "./SolvedGroup";
 import Tile from "./Tile";
 import BoardHeader from "./BoardHeader";
 import Header from "@/components/Header";
 import { useProgress } from "@/hooks/useProgress";
-import { loadRegistry } from "@/lib/registry";
+import { NO_INFO, type ItemInfo } from "@/lib/itemInfo";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
-await loadRegistry();
+const NO_TILES: TileType[] = [];
+const NO_GROUPS: Group[] = [];
 
-export default function Board({ puzzle }: { puzzle: Puzzle }) {
+interface BoardProps {
+  puzzle: Puzzle;
+  items: Record<string, ItemInfo>;
+}
+
+export default function Board({ puzzle, items }: BoardProps) {
   const previewKey = useSearchParams().get("key");
   const { loadProgress } = useProgress(puzzle);
-  const tiles = useGameStore((state) => state.tiles);
-  const solvedGroups = useGameStore((state) => state.solvedGroups);
+  // The store still holds the previous puzzle until initGame runs, and items
+  // only covers this one
+  const tiles = useGameStore((state) =>
+    state.puzzle?.id === puzzle.id ? state.tiles : NO_TILES,
+  );
+  const solvedGroups = useGameStore((state) =>
+    state.puzzle?.id === puzzle.id ? state.solvedGroups : NO_GROUPS,
+  );
+
+  const lookup = useCallback(
+    (label: string) => items[label] ?? NO_INFO,
+    [items],
+  );
 
   const solvedTiles = solvedGroups.flatMap((g) =>
     tiles.filter((t) => t.groupId === g.id).map((t) => t.id),
@@ -39,7 +56,7 @@ export default function Board({ puzzle }: { puzzle: Puzzle }) {
         <BoardHeader dateTitle={puzzle.date} />
 
         {solvedGroups.map((group) => (
-          <SolvedGroup key={group.id} group={group} />
+          <SolvedGroup key={group.id} group={group} lookup={lookup} />
         ))}
 
         <div className="grid grid-cols-4 gap-2">
@@ -47,6 +64,7 @@ export default function Board({ puzzle }: { puzzle: Puzzle }) {
             <Tile
               key={tile.id}
               tile={tile}
+              info={lookup(tile.label)}
               disabled={solvedGroups.some((g) => g.id === tile.groupId)}
             />
           ))}

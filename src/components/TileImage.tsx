@@ -1,10 +1,10 @@
-import { getEffectIcon } from "@/lib/effectIcons";
+import type { ItemInfo } from "@/lib/itemInfo";
 import { isItemAnEnchantment } from "@/lib/enchantments";
 import Image from "next/image";
 
 interface Props {
   label: string;
-  image: string | null;
+  info: ItemInfo;
   loading: "lazy" | "eager";
   sizes?: string;
   compact?: boolean;
@@ -12,13 +12,13 @@ interface Props {
 
 export default function TileImage({
   label,
-  image,
+  info,
   loading,
   sizes,
   compact,
 }: Props) {
   const isWaxed = label.startsWith("Waxed ");
-  const effectIcon = getEffectIcon(label);
+  const { image, effectIcon } = info;
   const isArrow = label.startsWith("Arrow of");
   const isEnchantment = isItemAnEnchantment(label);
 
