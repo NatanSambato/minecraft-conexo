@@ -1,18 +1,21 @@
 "use client";
 
 import useGameStore from "@/store/gameStore";
+import type { Puzzle } from "@/types";
 import { Lightbulb } from "lucide-react";
 
-export default function BoardHeader({ dateTitle }: { dateTitle: string }) {
-  const attempts = useGameStore((state) => state.attempts);
-  const hintsUsed = useGameStore((state) => state.hintsUsed);
-  const canHint = useGameStore((state) => state.canHint());
+export default function BoardHeader({ puzzle }: { puzzle: Puzzle }) {
+  // Until initGame runs, the store still holds the previous puzzle
+  const isReady = useGameStore((state) => state.puzzle?.id === puzzle.id);
+  const attempts = useGameStore((state) => (isReady ? state.attempts : 0));
+  const hintsUsed = useGameStore((state) => (isReady ? state.hintsUsed : 0));
+  const canHint = useGameStore((state) => isReady && state.canHint());
   const activateHint = useGameStore((state) => state.activateHint);
 
   return (
     <div className="flex items-center justify-between mb-2 short:mb-0 xs:pl-1.5 w-full text-xs xs:text-sm sm:text-base whitespace-nowrap">
       <div className="flex items-center gap-2 xs:gap-3 sm:gap-6">
-        <span className="font-bold">{dateTitle}</span>
+        <span className="font-bold">{puzzle.date}</span>
 
         <span>
           ATTEMPTS:
