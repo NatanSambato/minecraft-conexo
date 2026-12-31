@@ -1,10 +1,11 @@
 import { useTooltip } from "@/hooks/useTooltip";
 import TileImage from "./TileImage";
+import type { ItemInfo } from "@/lib/itemInfo";
 import Tooltip from "./Tooltip";
 
 interface Props {
   label: string;
-  image: string | null;
+  info: ItemInfo;
   isSelected?: boolean;
   isHinted?: boolean;
   groupHex?: string;
@@ -14,7 +15,7 @@ interface Props {
 
 export default function TileCard({
   label,
-  image,
+  info,
   isSelected,
   isHinted,
   groupHex,
@@ -39,7 +40,7 @@ export default function TileCard({
         {/* Extra room around the image on phones held upright */}
         <div className="absolute inset-1 sm:inset-0 short:inset-0">
           <TileImage
-            image={image}
+            info={info}
             label={label}
             loading="eager"
             sizes="(max-width: 576px) 25vw, 144px"

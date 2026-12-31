@@ -1,19 +1,19 @@
 import TileImage from "@/components/TileImage";
 import Tooltip from "@/components/Tooltip";
 import { useTooltip } from "@/hooks/useTooltip";
-import { getPageUrl } from "@/lib/registry";
+import type { ItemInfo } from "@/lib/itemInfo";
 
 export function SolvedGroupItem({
-  image,
+  info,
   label,
   size = 35,
 }: {
-  image: string | null;
+  info: ItemInfo;
   label: string;
   size?: number;
 }) {
   const { visible, position, handlers } = useTooltip();
-  const url = getPageUrl(label);
+  const url = info.pageUrl;
 
   return (
     <div
@@ -29,7 +29,7 @@ export function SolvedGroupItem({
           draggable={false}
         >
           <TileImage
-            image={image}
+            info={info}
             label={label}
             loading="lazy"
             sizes={`${size}px`}
@@ -38,7 +38,7 @@ export function SolvedGroupItem({
         </a>
       ) : (
         <TileImage
-          image={image}
+          info={info}
           label={label}
           loading="lazy"
           sizes={`${size}px`}

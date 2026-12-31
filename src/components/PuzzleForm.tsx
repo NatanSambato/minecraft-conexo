@@ -1,4 +1,5 @@
 import { Group, Puzzle, RegistryRow } from "@/types";
+import type { ItemLookup } from "@/lib/itemInfo";
 import { ItemSearch } from "@/components/ItemSearch";
 import { getGroupColor } from "@/lib/gameUtils";
 import {
@@ -31,6 +32,7 @@ interface PuzzleFormProp {
   mode?: "create" | "suggest";
   groups: Group[];
   items: RegistryRow[];
+  lookup: ItemLookup;
   puzzles?: Puzzle[];
   date: string;
   author?: string;
@@ -56,6 +58,7 @@ interface SortableGroupProps {
   group: Group;
   gi: number;
   items: RegistryRow[];
+  lookup: ItemLookup;
   showMissing?: boolean;
   onUpdateCorrelation: (gi: number, v: string) => void;
   onUpdateItem: (gi: number, ii: number, v: string) => void;
@@ -70,6 +73,7 @@ interface SortableItemProps {
   gi: number;
   item: string;
   items: RegistryRow[];
+  lookup: ItemLookup;
   showMissing?: boolean;
   onUpdateItem: (gi: number, ii: number, v: string) => void;
 }
@@ -82,6 +86,7 @@ function SortableItemCard({
   gi,
   item,
   items,
+  lookup,
   showMissing,
   onUpdateItem,
 }: SortableItemProps) {
@@ -109,6 +114,7 @@ function SortableItemCard({
           onUpdateItem(gi, ii, match ? match.name : v);
         }}
         items={items}
+        image={lookup(item).image}
         ii={ii}
         invalid={showMissing && !item.trim()}
       />
@@ -131,6 +137,7 @@ function SortableGroupCard({
   group,
   gi,
   items,
+  lookup,
   showMissing,
   onUpdateCorrelation,
   onUpdateItem,
@@ -223,6 +230,7 @@ function SortableGroupCard({
                 gi={gi}
                 item={item}
                 items={items}
+                lookup={lookup}
                 showMissing={showMissing}
                 onUpdateItem={onUpdateItem}
               ></SortableItemCard>
@@ -265,6 +273,7 @@ export default function PuzzleForm({
   mode,
   groups,
   items,
+  lookup,
   puzzles,
   date,
   author,
@@ -403,6 +412,7 @@ export default function PuzzleForm({
                 group={group}
                 gi={gi}
                 items={items}
+                lookup={lookup}
                 showMissing={showMissing}
                 onUpdateCorrelation={onUpdateCorrelation}
                 onUpdateItem={onUpdateItem}

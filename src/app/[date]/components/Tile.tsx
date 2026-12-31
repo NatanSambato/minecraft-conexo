@@ -3,15 +3,16 @@
 import { getGroupHex } from "@/lib/gameUtils";
 import useGameStore from "@/store/gameStore";
 import type { Tile } from "@/types";
-import { getImage } from "@/lib/registry";
+import type { ItemInfo } from "@/lib/itemInfo";
 import TileCard from "@/components/TileCard";
 
 interface TileProps {
   tile: Tile;
+  info: ItemInfo;
   disabled?: boolean;
 }
 
-export default function Tile({ tile, disabled }: TileProps) {
+export default function Tile({ tile, info, disabled }: TileProps) {
   const toggleTile = useGameStore((state) => state.toggleTile);
   const selected = useGameStore((state) => state.selected);
   const isHinted = useGameStore((state) =>
@@ -24,8 +25,6 @@ export default function Tile({ tile, disabled }: TileProps) {
 
   const isSelected = selected.includes(tile.id);
 
-  const image = getImage(tile.label);
-
   const handleClick = () => {
     if (disabled) return;
     toggleTile(tile.id);
@@ -34,7 +33,7 @@ export default function Tile({ tile, disabled }: TileProps) {
   return (
     <TileCard
       label={tile.label}
-      image={image}
+      info={info}
       isSelected={isSelected}
       isHinted={isHinted}
       groupHex={groupHex}

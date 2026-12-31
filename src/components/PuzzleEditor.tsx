@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Group, Puzzle, RegistryRow } from "@/types";
 import TileCard from "./TileCard";
 import PuzzleForm from "@/components/PuzzleForm";
 import SolvedGroup from "@/app/[date]/components/SolvedGroup";
 import { Pencil, Trash2 } from "lucide-react";
-import { getImage, getPageUrl } from "@/lib/registry";
+import { buildItemInfo } from "@/lib/itemInfo";
 
 function emptyGroups(): Group[] {
   return [
@@ -47,6 +47,25 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
   const hasMissing = groups.some((g) =>
     [g.correlation, ...g.items].some((field) => !field.trim()),
   );
+
+  // Reads the items prop, so the registry isn't downloaded a second time
+  const lookup = useMemo(() => {
+    const byName = new Map(items.map((item) => [item.name, item]));
+    const byLowerName = new Map<string, RegistryRow>();
+    for (const item of items) {
+      const key = item.name.toLowerCase();
+      if (!byLowerName.has(key)) byLowerName.set(key, item);
+    }
+
+    // Same matching order as getItem in lib/registry
+    const find = (name: string) => {
+      const key = name.toLowerCase();
+      const row = byName.get(name) ?? byName.get(key) ?? byLowerName.get(key);
+      return row ? { image: row.image, pageUrl: row.url } : null;
+    };
+
+    return (label: string) => buildItemInfo(label, find);
+  }, [items]);
 
   const updateCorrelation = (gi: number, value: string) =>
     setGroups((prev) =>
@@ -203,6 +222,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
         mode={mode}
         groups={groups}
         items={items}
+        lookup={lookup}
         puzzles={puzzles}
         date={date}
         author={author}
@@ -229,8 +249,8 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
         <div className="grid grid-cols-4 gap-2 w-full max-w-xl">
           {groups.flatMap((g) =>
             g.items.map((label, i) => {
-              const url = getPageUrl(label);
-              const image = getImage(label);
+              const info = lookup(label);
+              const url = info.pageUrl;
 
               return url ? (
                 <a
@@ -241,13 +261,13 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
                   draggable={false}
                   className="[-webkit-touch-callout:none]"
                 >
-                  <TileCard label={label} image={image} />
+                  <TileCard label={label} info={info} />
                 </a>
               ) : (
                 <TileCard
                   key={`${g.id}-${i}`}
                   label={label}
-                  image={image}
+                  info={info}
                   disabled
                 />
               );
@@ -326,7 +346,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
 
                 {puzzle.groups.map((group, gi) => (
                   <div key={`${puzzle.id}-${gi}`} className="min-w-0">
-                    <SolvedGroup group={group} compact />
+                    <SolvedGroup group={group} lookup={lookup} compact />
                   </div>
                 ))}
               </div>
