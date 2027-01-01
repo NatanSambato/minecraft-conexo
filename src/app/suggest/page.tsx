@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Header from "@/components/Header";
-import { getAllItems, loadRegistry } from "@/lib/registry";
+import { getAllItems } from "@/lib/registry";
 import SuggestClient from "./components/SuggestClient";
 import SuggestHeader from "./components/SuggestHeader";
 
@@ -10,8 +10,7 @@ export const metadata: Metadata = {
   description: "Create your own Minecraft Conexo puzzle and suggest it.",
 };
 
-export default async function SuggestPage() {
-  await loadRegistry();
+export default function SuggestPage() {
   const items = getAllItems();
   return (
     <div>

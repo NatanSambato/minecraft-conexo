@@ -1,12 +1,11 @@
 import Header from "@/components/Header";
-import { getAllItems, loadRegistry } from "@/lib/registry";
+import { getAllItems } from "@/lib/registry";
 import { notFound } from "next/navigation";
 import CreateClient from "./components/CreateClient";
 import { getAllPuzzles } from "@/lib/puzzles";
 
-export default async function CreatePage() {
+export default function CreatePage() {
   if (process.env.NODE_ENV !== "development") notFound();
-  await loadRegistry();
   const items = getAllItems();
   const puzzles = getAllPuzzles();
 
