@@ -42,6 +42,17 @@ export const saveProgressToStorage = (
   } catch { }
 };
 
+/** Tile ids in the order the player last saw, or null if missing or unreadable. */
+export const loadTileOrder = (puzzleId: number): string[] | null => {
+  try {
+    const raw = localStorage.getItem(`tile_order_${puzzleId}`);
+    const order = raw ? JSON.parse(raw) : null;
+    return Array.isArray(order) ? order : null;
+  } catch {
+    return null;
+  }
+};
+
 export function useProgress(puzzle: Puzzle) {
   const loadProgress = useCallback(
     () => loadProgressFromStorage(puzzle),
