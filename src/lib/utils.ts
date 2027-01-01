@@ -10,7 +10,13 @@ export function getProgress(): Record<string, SavedProgress> {
       continue;
     }
     const raw = localStorage.getItem(key);
-    if (raw) result[key] = JSON.parse(raw);
+    if (!raw) continue;
+
+    try {
+      result[key] = JSON.parse(raw);
+    } catch {
+      // Skip a corrupted save, so the other puzzles still show
+    }
   }
 
   return result;

@@ -1,7 +1,7 @@
 // store/gameStore.js
 import { create } from "zustand";
 import type { Tile, Group, Puzzle, GameStatus, SavedProgress } from "@/types";
-import { saveProgressToStorage } from "@/hooks/useProgress";
+import { loadTileOrder, saveProgressToStorage } from "@/hooks/useProgress";
 
 const GROUP_SIZE = 4;
 
@@ -44,13 +44,15 @@ const useGameStore = create<GameState>((set, get) => ({
       })),
     );
 
-    const savedOrder = localStorage.getItem(`tile_order_${puzzle.id}`)
+    const savedTiles = [...new Set(loadTileOrder(puzzle.id))]
+      .map((id) => allTiles.find((t) => t.id === id))
+      .filter((t): t is Tile => t !== undefined);
 
-    const orderedTiles = savedOrder
-      ? (JSON.parse(savedOrder) as string[])
-        .map((id) => allTiles.find((t) => t.id === id))
-        .filter((t): t is Tile => t !== undefined)
-      : allTiles.sort(() => Math.random() - 0.5);
+    // Shuffle again if the saved order is missing, corrupted or incomplete
+    const orderedTiles =
+      savedTiles.length === allTiles.length
+        ? savedTiles
+        : allTiles.sort(() => Math.random() - 0.5);
 
     localStorage.setItem(`tile_order_${puzzle.id}`, JSON.stringify(orderedTiles.map(t => t.id)))
 
