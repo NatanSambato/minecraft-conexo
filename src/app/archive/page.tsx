@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Calendar from "./components/Calendar";
 import Header from "@/components/Header";
 import { getCalendarPuzzles } from "@/lib/puzzles";
+
+export const metadata: Metadata = {
+  title: "Minecraft Conexo — Archive",
+  description: "Play all the previous Minecraft Conexo puzzles.",
+};
 
 export default async function ArchivePage({
   searchParams,
