@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import type { Group, Puzzle, RegistryRow } from "@/types";
 import TileCard from "./TileCard";
 import PuzzleForm from "@/components/PuzzleForm";
-import SolvedGroup from "@/app/[date]/components/SolvedGroup";
+import SolvedGroup from "@/components/SolvedGroup";
 import { Pencil, Trash2 } from "lucide-react";
 import { buildItemInfo } from "@/lib/itemInfo";
 

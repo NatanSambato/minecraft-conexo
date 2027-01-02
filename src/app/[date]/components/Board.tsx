@@ -3,7 +3,7 @@
 import useGameStore from "@/store/gameStore";
 import type { Group, Puzzle, Tile as TileType } from "@/types";
 import { useCallback, useEffect } from "react";
-import SolvedGroup from "./SolvedGroup";
+import SolvedGroup from "@/components/SolvedGroup";
 import Tile from "./Tile";
 import BoardHeader from "./BoardHeader";
 import Header from "@/components/Header";
