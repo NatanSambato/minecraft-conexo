@@ -1,7 +1,11 @@
 // store/gameStore.js
 import { create } from "zustand";
 import type { Tile, Group, Puzzle, GameStatus, SavedProgress } from "@/types";
-import { loadTileOrder, saveProgressToStorage } from "@/hooks/useProgress";
+import {
+  loadTileOrder,
+  saveProgressToStorage,
+  saveTileOrder,
+} from "@/hooks/useProgress";
 
 const GROUP_SIZE = 4;
 
@@ -16,6 +20,7 @@ interface GameState {
   status: GameStatus;
   initGame: (puzzle: Puzzle, savedProgress?: SavedProgress | null) => void;
   toggleTile: (tileId: string) => void;
+  swapTiles: (tileId: string, otherId: string) => void;
   submitSelection: () => void;
   activateHint: () => void;
   canHint: () => boolean;
@@ -54,8 +59,7 @@ const useGameStore = create<GameState>((set, get) => ({
         ? savedTiles
         : allTiles.sort(() => Math.random() - 0.5);
 
-    localStorage.setItem(`tile_order_${puzzle.id}`, JSON.stringify(orderedTiles.map(t => t.id)))
-
+    saveTileOrder(puzzle.id, orderedTiles.map((t) => t.id));
 
     // Saves keep a copy of each solved group, whose items may have been renamed since
     const solvedGroups = (savedProgress?.solvedGroups ?? []).map(
@@ -91,6 +95,20 @@ const useGameStore = create<GameState>((set, get) => ({
     if (newSelected.length === GROUP_SIZE) {
       get().submitSelection();
     }
+  },
+
+  swapTiles: (tileId, otherId) => {
+    const { puzzle, tiles } = get();
+    const from = tiles.findIndex((t) => t.id === tileId);
+    const to = tiles.findIndex((t) => t.id === otherId);
+    if (!puzzle || from === -1 || to === -1) return;
+
+    const swapped = [...tiles];
+    [swapped[from], swapped[to]] = [swapped[to], swapped[from]];
+    set({ tiles: swapped });
+
+    // Only the order: saving progress would mark an untouched puzzle as started
+    saveTileOrder(puzzle.id, swapped.map((t) => t.id));
   },
 
   submitSelection: () => {

@@ -53,6 +53,12 @@ export const loadTileOrder = (puzzleId: number): string[] | null => {
   }
 };
 
+export const saveTileOrder = (puzzleId: number, order: string[]): void => {
+  try {
+    localStorage.setItem(`tile_order_${puzzleId}`, JSON.stringify(order));
+  } catch { }
+};
+
 export function useProgress(puzzle: Puzzle) {
   const loadProgress = useCallback(
     () => loadProgressFromStorage(puzzle),

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-const LONG_PRESS_MS = 400;
+export const LONG_PRESS_MS = 400;
 // How far a finger may drift before the press counts as a scroll or swipe.
-const MOVE_TOLERANCE_PX = 10;
+export const MOVE_TOLERANCE_PX = 10;
 
 export type TooltipPosition = {
   x: number;

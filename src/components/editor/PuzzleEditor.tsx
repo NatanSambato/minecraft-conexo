@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Group, Puzzle, RegistryRow } from "@/types";
 import TileCard from "@/components/TileCard";
+import TileGrid from "@/components/TileGrid";
 import PuzzleForm from "@/components/editor/PuzzleForm";
 import SolvedGroup from "@/components/SolvedGroup";
 import { Pencil, Trash2 } from "lucide-react";
@@ -69,6 +70,19 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
 
   const handleGroupChange = (gi: number, group: Group) =>
     setGroups((prev) => prev.map((g, i) => (i === gi ? group : g)));
+
+  // Tile ids are "<group index>-<item index>"
+  const handleSwapItems = (tileId: string, otherId: string) => {
+    const [gi, ii] = tileId.split("-").map(Number);
+    const [otherGi, otherIi] = otherId.split("-").map(Number);
+
+    setGroups((prev) => {
+      const next = prev.map((g) => ({ ...g, items: [...g.items] }));
+      next[gi].items[ii] = prev[otherGi].items[otherIi];
+      next[otherGi].items[otherIi] = prev[gi].items[ii];
+      return next;
+    });
+  };
 
   const handleRandomizeGroup = (gi: number) => {
     if (!puzzles || puzzles.length === 0) {
@@ -213,26 +227,28 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
 
       <div className="flex flex-col gap-3 w-full max-w-xl min-w-0">
         {/* Tile Grid - Preview */}
-        <div className="grid grid-cols-4 gap-2 w-full max-w-xl">
-          {groups.flatMap((g) =>
+        <TileGrid id="preview" onSwap={handleSwapItems}>
+          {groups.flatMap((g, gi) =>
             g.items.map((label, i) => {
+              const tileId = `${gi}-${i}`;
               const info = lookup(label);
               const url = info.pageUrl;
 
               return url ? (
                 <a
-                  key={`${g.id}-${i}`}
+                  key={tileId}
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
                   draggable={false}
                   className="[-webkit-touch-callout:none]"
                 >
-                  <TileCard label={label} info={info} />
+                  <TileCard id={tileId} label={label} info={info} />
                 </a>
               ) : (
                 <TileCard
-                  key={`${g.id}-${i}`}
+                  key={tileId}
+                  id={tileId}
                   label={label}
                   info={info}
                   disabled
@@ -240,7 +256,7 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
               );
             }),
           )}
-        </div>
+        </TileGrid>
 
         {/* Save/Suggest button, as wide as the two middle columns of the preview */}
         <div className="grid grid-cols-4 gap-2 w-full max-w-xl">

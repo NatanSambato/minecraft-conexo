@@ -4,6 +4,7 @@ import useGameStore from "@/store/gameStore";
 import type { Group, Puzzle, Tile as TileType } from "@/types";
 import { useCallback, useEffect } from "react";
 import SolvedGroup from "@/components/SolvedGroup";
+import TileGrid from "@/components/TileGrid";
 import Tile from "./Tile";
 import BoardHeader from "./BoardHeader";
 import Header from "@/components/Header";
@@ -32,6 +33,8 @@ export default function Board({ puzzle, items }: BoardProps) {
     state.puzzle?.id === puzzle.id ? state.solvedGroups : NO_GROUPS,
   );
 
+  const swapTiles = useGameStore((state) => state.swapTiles);
+
   const lookup = useCallback(
     (label: string) => items[label] ?? NO_INFO,
     [items],
@@ -59,7 +62,7 @@ export default function Board({ puzzle, items }: BoardProps) {
           <SolvedGroup key={group.id} group={group} lookup={lookup} />
         ))}
 
-        <div className="grid grid-cols-4 gap-2">
+        <TileGrid id="board" onSwap={swapTiles}>
           {remainingTiles.map((tile) => (
             <Tile
               key={tile.id}
@@ -68,7 +71,7 @@ export default function Board({ puzzle, items }: BoardProps) {
               disabled={solvedGroups.some((g) => g.id === tile.groupId)}
             />
           ))}
-        </div>
+        </TileGrid>
 
         {/* Author credit. The negative margin cancels the body's bottom padding */}
         <div className="pt-13 short:pt-0 short:-mt-1 short:-mb-9 text-center">
