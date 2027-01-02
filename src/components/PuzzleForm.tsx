@@ -178,13 +178,13 @@ function SortableGroupCard({
       <div className="flex items-center justify-center gap-2">
         <div className="flex gap-1">
           {/* Clear Group button */}
-          <IconButton
+          <EditorButton
             title="Clear Group"
             icon={<Eraser size={16} />}
             onClick={() => onClearGroup(gi)}
           />
           {onRandomizeGroup && (
-            <IconButton
+            <EditorButton
               title="Randomize Group"
               icon={<Dices size={16} />}
               onClick={() => onRandomizeGroup(gi)}
@@ -242,9 +242,9 @@ function SortableGroupCard({
   );
 }
 
-// ─── IconButton ───────────────────────────────────────────────────────────────
+// ─── EditorButton ───────────────────────────────────────────────────────────────
 
-function IconButton({
+function EditorButton({
   icon,
   title,
   onClick,
@@ -322,7 +322,7 @@ export default function PuzzleForm({
       {/* Admin action buttons */}
       {mode === "create" && (
         <div className="flex gap-2 xl:absolute xl:-left-7 xl:top-0 xl:flex-col">
-          <IconButton
+          <EditorButton
             title="Import from clipboard"
             icon={<ClipboardPaste size={14} />}
             onClick={async () => {
@@ -331,13 +331,13 @@ export default function PuzzleForm({
             }}
             className="bg-blue-800"
           />
-          <IconButton
+          <EditorButton
             title="Clear"
             icon={<BrushCleaning size={14} />}
             onClick={onClear}
             className="bg-stone-500"
           />
-          <IconButton
+          <EditorButton
             title="Randomize Puzzle"
             icon={<Dices size={14} />}
             onClick={onRandomize}
