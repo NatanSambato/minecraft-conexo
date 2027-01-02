@@ -6,7 +6,11 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
+import { useRef } from "react";
 import { LONG_PRESS_MS, MOVE_TOLERANCE_PX } from "@/hooks/useTooltip";
+
+// Shorter than the tooltip's long press, so dragging on touch feels responsive
+const TOUCH_DRAG_DELAY_MS = 200;
 
 interface TileGridProps {
   /** Must be stable, or the server and client markup won't match */
@@ -39,16 +43,36 @@ function ignoreClicksUntilNextPress() {
 export default function TileGrid({ id, onSwap, children }: TileGridProps) {
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
-    // Starts together with the tooltip, so a swipe still scrolls the page
+    // The short delay lets a swipe scroll the page
     useSensor(TouchSensor, {
       activationConstraint: {
-        delay: LONG_PRESS_MS,
+        delay: TOUCH_DRAG_DELAY_MS,
         tolerance: MOVE_TOLERANCE_PX,
       },
     }),
   );
 
-  function handleDragEnd({ active, over }: DragEndEvent) {
+  const dragStartedAt = useRef(0);
+
+  function handleDragStart() {
+    dragStartedAt.current = performance.now();
+    ignoreClicksUntilNextPress();
+  }
+
+  function handleDragEnd({ active, over, delta, activatorEvent }: DragEndEvent) {
+    // A touch that never moved and ended before the tooltip is only a slow tap
+    const isTap =
+      activatorEvent.type === "touchstart" &&
+      Math.hypot(delta.x, delta.y) <= MOVE_TOLERANCE_PX &&
+      performance.now() - dragStartedAt.current <
+        LONG_PRESS_MS - TOUCH_DRAG_DELAY_MS;
+    if (isTap) {
+      const { target } = activatorEvent;
+      // dnd kit blocks every click for 50ms after a drag
+      setTimeout(() => target instanceof HTMLElement && target.click(), 50);
+      return;
+    }
+
     if (!over || active.id === over.id) return;
     onSwap(String(active.id), String(over.id));
   }
@@ -58,7 +82,7 @@ export default function TileGrid({ id, onSwap, children }: TileGridProps) {
       id={id}
       sensors={sensors}
       autoScroll={false}
-      onDragStart={ignoreClicksUntilNextPress}
+      onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
     >
       <div className="grid grid-cols-4 gap-2 w-full">{children}</div>
