@@ -1,6 +1,6 @@
 import { Group, Puzzle, RegistryRow } from "@/types";
 import type { ItemLookup } from "@/lib/itemInfo";
-import { ItemSearch } from "@/components/ItemSearch";
+import { ItemSearch } from "@/components/editor/ItemSearch";
 import { getGroupColor } from "@/lib/gameUtils";
 import {
   BrushCleaning,

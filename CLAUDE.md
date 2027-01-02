@@ -47,7 +47,7 @@ registry are JSON files in the repo, and player progress lives in localStorage.
 - `/suggest` and `/admin/create` share `PuzzleEditor`. Check both when you change it.
 - Keep `images.unoptimized` in `next.config.ts`; it avoids the Vercel image quota.
 - Components used by one route go in that route's `components/` folder; shared ones go in `src/components/`.
-  Import with the `@/` alias.
+  The ones that only the puzzle editor uses go in `src/components/editor/`. Import with the `@/` alias.
 
 ## Git
 - Work on a branch and open a PR into `main`. Never commit to `main` directly.

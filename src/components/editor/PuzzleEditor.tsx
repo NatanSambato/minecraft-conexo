@@ -3,8 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Group, Puzzle, RegistryRow } from "@/types";
-import TileCard from "./TileCard";
-import PuzzleForm from "@/components/PuzzleForm";
+import TileCard from "@/components/TileCard";
+import PuzzleForm from "@/components/editor/PuzzleForm";
 import SolvedGroup from "@/components/SolvedGroup";
 import { Pencil, Trash2 } from "lucide-react";
 import { buildItemInfo } from "@/lib/itemInfo";

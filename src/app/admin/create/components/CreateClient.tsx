@@ -1,6 +1,6 @@
 "use client";
 
-import PuzzleEditor from "@/components/PuzzleEditor";
+import PuzzleEditor from "@/components/editor/PuzzleEditor";
 import { Puzzle, RegistryRow } from "@/types";
 
 interface Prop {
