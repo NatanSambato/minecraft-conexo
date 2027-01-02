@@ -32,6 +32,7 @@ export default function Tile({ tile, info, disabled }: TileProps) {
 
   return (
     <TileCard
+      id={tile.id}
       label={tile.label}
       info={info}
       isSelected={isSelected}
