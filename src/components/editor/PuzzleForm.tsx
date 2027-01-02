@@ -19,11 +19,8 @@ interface PuzzleFormProp {
   notes?: string;
   id?: number | null;
   showMissing?: boolean; // highlight empty group fields
-  onUpdateCorrelation: (gi: number, v: string) => void;
-  onUpdateItem: (gi: number, ii: number, v: string) => void;
+  onGroupChange: (gi: number, group: Group) => void;
   onReorderGroups: (newGroups: Group[]) => void;
-  onReorderItems: (gi: number, newItems: string[]) => void;
-  onClearGroup: (gi: number) => void;
   onRandomizeGroup: (gi: number) => void;
   onDateChange: (v: string) => void;
   onAuthorChange: (v: string) => void;
@@ -45,11 +42,8 @@ export default function PuzzleForm({
   notes,
   id,
   showMissing,
-  onUpdateCorrelation,
-  onUpdateItem,
+  onGroupChange,
   onReorderGroups,
-  onReorderItems,
-  onClearGroup,
   onRandomizeGroup,
   onDateChange,
   onAuthorChange,
@@ -167,12 +161,9 @@ export default function PuzzleForm({
               items={items}
               lookup={lookup}
               showMissing={showMissing}
-              onUpdateCorrelation={onUpdateCorrelation}
-              onUpdateItem={onUpdateItem}
-              onReorderItems={onReorderItems}
-              onClearGroup={onClearGroup}
-              onRandomizeGroup={
-                mode === "create" ? onRandomizeGroup : undefined
+              onChange={(group) => onGroupChange(gi, group)}
+              onRandomize={
+                mode === "create" ? () => onRandomizeGroup(gi) : undefined
               }
             />
           ))}
