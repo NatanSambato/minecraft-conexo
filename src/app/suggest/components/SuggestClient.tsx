@@ -1,6 +1,6 @@
 "use client";
 
-import PuzzleEditor from "@/components/PuzzleEditor";
+import PuzzleEditor from "@/components/editor/PuzzleEditor";
 import { RegistryRow } from "@/types";
 
 export default function SuggestClient({ items }: { items: RegistryRow[] }) {
