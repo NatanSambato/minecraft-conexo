@@ -6,10 +6,16 @@ Minecraft Conexo: a daily puzzle game where players find 4 groups of 4 Minecraft
 Router), React 19, TypeScript, Tailwind 4, Zustand. Deployed on Vercel, with no database: puzzles and the item
 registry are JSON files in the repo, and player progress lives in localStorage.
 
+It is a Minecraft version of [Conexo](https://conexo.ws/), which follows the Connecting Wall from BBC's _Only
+Connect_. It is **not** a version of NYT Connections, so don't suggest or add Connections rules such as limited
+lives or "one away" messages. Players have unlimited attempts, and every guess counts as one, even a repeated one.
+
 - `README.md`: features, puzzle design (tells, decoys, difficulty) and the admin pages. Don't edit it unless
   asked. If a change adds an actual new feature (e.g. pt/es support), or makes a line in it wrong or incomplete
   for players, suggest the new wording in your reply, as the smallest edit that matches the length and style of
   the lines around it. Skip internal changes and small behavior tweaks.
+- `plan.md`: current state, work in progress, known issues and future features. Update it in the same PR when an
+  item is done.
 - `src/app/data/puzzles/YYYY-MM-DD.json`: one puzzle per file.
 - `src/app/data/registry.json`: image, wiki link and pt/es names for about 4,100 items. It is large; search it,
   don't read it whole.
@@ -64,7 +70,8 @@ registry are JSON files in the repo, and player progress lives in localStorage.
   - `create`, `suggest`: what is specific to one of those pages
   - `registry`: `registry.json`, its admin page and API, `scripts/`
   - `home`: home page
-  - `deps`, `config`, `readme`, `claude`: dependencies, tooling and Next.js config, `README.md`, this file
+  - `deps`, `config`, `readme`, `plan`, `claude`: dependencies, tooling and Next.js config, `README.md`, `plan.md`,
+    this file
 - If nothing fits, add a short lowercase scope and list it here in the same PR. If a change spans several
   scopes, split the commits where you can; otherwise use the scope of the main change.
 - Commits are authored as the repo owner, not as Claude. Set the author on every commit, e.g.
