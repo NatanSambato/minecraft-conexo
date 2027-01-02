@@ -15,11 +15,8 @@ interface EditorGroupProps {
   items: RegistryRow[];
   lookup: ItemLookup;
   showMissing?: boolean;
-  onUpdateCorrelation: (gi: number, v: string) => void;
-  onUpdateItem: (gi: number, ii: number, v: string) => void;
-  onReorderItems: (gi: number, v: string[]) => void;
-  onClearGroup: (gi: number) => void;
-  onRandomizeGroup?: (gi: number) => void;
+  onChange: (group: Group) => void;
+  onRandomize?: () => void;
 }
 
 /** One group of the puzzle form: its name and its 4 items */
@@ -29,16 +26,20 @@ export function EditorGroup({
   items,
   lookup,
   showMissing,
-  onUpdateCorrelation,
-  onUpdateItem,
-  onReorderItems,
-  onClearGroup,
-  onRandomizeGroup,
+  onChange,
+  onRandomize,
 }: EditorGroupProps) {
   const missingName = showMissing && !group.correlation.trim();
 
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useSortable({ id: group.id });
+
+  function handleItemChange(ii: number, value: string) {
+    onChange({
+      ...group,
+      items: group.items.map((item, i) => (i === ii ? value : item)),
+    });
+  }
 
   return (
     <div
@@ -55,13 +56,19 @@ export function EditorGroup({
           <EditorButton
             title="Clear Group"
             icon={<Eraser size={16} />}
-            onClick={() => onClearGroup(gi)}
+            onClick={() =>
+              onChange({
+                ...group,
+                correlation: "",
+                items: group.items.map(() => ""),
+              })
+            }
           />
-          {onRandomizeGroup && (
+          {onRandomize && (
             <EditorButton
               title="Randomize Group"
               icon={<Dices size={16} />}
-              onClick={() => onRandomizeGroup(gi)}
+              onClick={onRandomize}
             />
           )}
         </div>
@@ -71,7 +78,7 @@ export function EditorGroup({
           aria-invalid={missingName}
           placeholder={`Group ${gi + 1}`}
           value={group.correlation}
-          onChange={(e) => onUpdateCorrelation(gi, e.target.value)}
+          onChange={(e) => onChange({ ...group, correlation: e.target.value })}
         />
         <DragHandle
           attributes={attributes}
@@ -85,7 +92,7 @@ export function EditorGroup({
         id={`items-${group.id}`}
         ids={group.items.map((_, i) => i)}
         onMove={(from, to) =>
-          onReorderItems(gi, arrayMove(group.items, from, to))
+          onChange({ ...group, items: arrayMove(group.items, from, to) })
         }
       >
         <div className="flex flex-col gap-2">
@@ -97,7 +104,7 @@ export function EditorGroup({
               items={items}
               lookup={lookup}
               showMissing={showMissing}
-              onChange={(v) => onUpdateItem(gi, ii, v)}
+              onChange={(v) => handleItemChange(ii, v)}
             />
           ))}
         </div>

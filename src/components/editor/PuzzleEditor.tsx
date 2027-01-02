@@ -67,38 +67,8 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
     return (label: string) => buildItemInfo(label, find);
   }, [items]);
 
-  const updateCorrelation = (gi: number, value: string) =>
-    setGroups((prev) =>
-      prev.map((g, i) => (i === gi ? { ...g, correlation: value } : g)),
-    );
-
-  const updateItem = (gi: number, ii: number, value: string) =>
-    setGroups((prev) =>
-      prev.map((g, i) => {
-        if (i !== gi) return g;
-        const next = [...g.items];
-        next[ii] = value;
-        return { ...g, items: next };
-      }),
-    );
-
-  function handleReorderGroups(newGroups: Group[]) {
-    setGroups(newGroups);
-  }
-
-  const handleReorderItems = (gi: number, newItems: string[]) => {
-    setGroups((prev) =>
-      prev.map((g, i) => (i === gi ? { ...g, items: newItems } : g)),
-    );
-  };
-
-  const handleClearGroup = (gi: number) => {
-    setGroups((prev) =>
-      prev.map((g, i) =>
-        i === gi ? { ...g, correlation: "", items: g.items.map(() => "") } : g,
-      ),
-    );
-  };
+  const handleGroupChange = (gi: number, group: Group) =>
+    setGroups((prev) => prev.map((g, i) => (i === gi ? group : g)));
 
   const handleRandomizeGroup = (gi: number) => {
     if (!puzzles || puzzles.length === 0) {
@@ -229,11 +199,8 @@ export default function PuzzleEditor({ mode, items, puzzles, onSave }: Props) {
         notes={notes}
         id={id}
         showMissing={showMissing}
-        onUpdateCorrelation={updateCorrelation}
-        onUpdateItem={updateItem}
-        onReorderGroups={handleReorderGroups}
-        onReorderItems={handleReorderItems}
-        onClearGroup={handleClearGroup}
+        onGroupChange={handleGroupChange}
+        onReorderGroups={setGroups}
         onRandomizeGroup={handleRandomizeGroup}
         onDateChange={setDate}
         onAuthorChange={setAuthor}
