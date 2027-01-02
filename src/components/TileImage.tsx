@@ -8,6 +8,8 @@ interface Props {
   loading: "lazy" | "eager";
   sizes?: string;
   compact?: boolean;
+  /** Lets a compact enchantment name take two lines, wider than the image */
+  wrapName?: boolean;
 }
 
 export default function TileImage({
@@ -16,6 +18,7 @@ export default function TileImage({
   loading,
   sizes,
   compact,
+  wrapName,
 }: Props) {
   const isWaxed = label.startsWith("Waxed ");
   const { image, effectIcon } = info;
@@ -27,6 +30,24 @@ export default function TileImage({
     if (label.length > 14) return compact ? "text-[10px]" : "text-sm";
     if (label.length > 8) return compact ? "text-[12px]" : "text-base";
     return compact ? "text-[14px]" : "text-lg";
+  };
+
+  const getEnchantmentStyle = (label: string) => {
+    const isLong = label.length >= 18;
+    // Too wide for the usual sizes, and a single word can't wrap
+    const isLongWord = label.length > 12 && !label.includes(" ");
+
+    if (compact && wrapName)
+      return `-mx-1.5 self-stretch text-balance leading-none ${isLongWord ? "text-[6px]" : "text-[8px]"}`;
+    if (compact)
+      return `whitespace-nowrap ${isLong ? "text-[6px]" : "text-[8px]"}`;
+
+    const phoneSize = isLongWord
+      ? "max-sm:text-[8px]"
+      : label.length > 8
+        ? "max-sm:text-[10px]"
+        : "";
+    return `sm:whitespace-nowrap text-balance max-sm:leading-tight ${isLong ? "text-[10px]" : "text-sm"} ${phoneSize}`;
   };
 
   return (
@@ -70,11 +91,7 @@ export default function TileImage({
             />
           </div>
           <span
-            className={`pointer-events-none whitespace-nowrap ${
-              compact
-                ? `${label.length >= 18 ? "text-[6px]" : "text-[8px]"}`
-                : `${label.length >= 18 ? "text-[10px]" : "text-sm"}`
-            } `}
+            className={`pointer-events-none text-center ${getEnchantmentStyle(label)}`}
           >
             {label}
           </span>

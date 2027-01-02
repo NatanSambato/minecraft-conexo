@@ -14,6 +14,8 @@ export function SolvedGroupItem({
 }) {
   const { visible, position, handlers } = useTooltip();
   const url = info.pageUrl;
+  // The smaller items on Create's past puzzles have no room for two lines
+  const wrapName = size >= 35;
 
   return (
     <div
@@ -34,6 +36,7 @@ export function SolvedGroupItem({
             loading="lazy"
             sizes={`${size}px`}
             compact
+            wrapName={wrapName}
           />
         </a>
       ) : (
@@ -43,6 +46,7 @@ export function SolvedGroupItem({
           loading="lazy"
           sizes={`${size}px`}
           compact
+          wrapName={wrapName}
         />
       )}
 
